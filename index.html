@@ -66,6 +66,8 @@ h2{font-size:20px;font-weight:700}.buy{padding:16px}.k,.b a,.b button{font-weigh
 #qz .p{max-width:420px;margin:12px auto;aspect-ratio:3/4;overflow:hidden}#qz .r{justify-content:center;max-width:420px;margin:auto}#qz .r .k{flex:1;min-height:56px;font-size:17px}
 @media(min-width:760px){#mg{grid-template-columns:repeat(5,minmax(0,1fr))}.td{max-width:640px}}
 @media(max-width:640px){.sh .p{height:36dvh!important}}
+.pc{position:relative;min-width:0}.pc .im{display:block;width:100%;aspect-ratio:3/4;border:0;padding:0;overflow:hidden;background:#f4f4f2;cursor:pointer}.pc p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px}.pc small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}.pc small+p{margin-top:1px}.pc b{font-size:15px;display:block;margin-top:2px}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap}.pt select{width:auto;height:44px;border:1px solid var(--line)}[data-vw="3"] .pc p,[data-vw="3"] .pc small{display:none}[data-vw="3"] .pc b{font-size:13px}[data-vw="3"] .pc .hrt{width:38px;height:38px}.sk{aspect-ratio:3/4;background:var(--soft);animation:sk 1.2s ease-in-out infinite alternate}@keyframes sk{to{opacity:.45}}.cr{font-size:12px;color:var(--sub);margin-top:18px}
 .sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sim button{border:0;padding:0;background:var(--soft);aspect-ratio:3/4;overflow:hidden;cursor:pointer}
 .z img{transition:none}.zl img{transform:scale(1.45);transform-origin:50% 88%}.zu img{transform:scale(1.35);transform-origin:50% 22%}.z img{background:#eeeeec}
 #fl summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;border-block:1px solid var(--line);list-style:none}#fl summary::-webkit-details-marker{display:none}#fl summary::after{content:"＋";font-weight:400}#fl[open] summary::after{content:"－"}#fl{margin:12px 0 16px}
@@ -89,7 +91,7 @@ h2{font-size:20px;font-weight:700}.buy{padding:16px}.k,.b a,.b button{font-weigh
 <div id="hr" hidden></div><div id="hm"><div id="td"></div><div id="types"></div><h2 class="sec">見せ方からさがす</h2><div class="ch" id="ft"></div><h2 class="sec">自分に合わせる</h2><div class="r"><a class="k d" href="#quiz" data-go="quiz">好み診断（12枚）</a><a class="k" href="#mix" data-go="mix">着回しを作る</a></div><div id="rv" hidden><h2 class="sec">最近見たもの</h2><div class="ch" id="rvl"></div></div><h2 class="sec">ハイブランドの最新コレクション</h2><div class="row" id="hz"></div><h2 class="sec" id="hgt">いま流行のアイテム</h2><div class="g" id="hg"></div></div></div>
 <div id="one" hidden><button class="k" id="back">← アイテム一覧</button><h2 id="ot" style="margin:14px 0 6px;font-size:26px"></h2><div class="cl" id="ocl" role="group" aria-label="色"></div>
 <details id="fl"><summary>丈・素材・予算でしぼる</summary><div class="lb" id="ll">丈</div><div class="ch" id="ol" role="group" aria-label="丈"></div><div class="lb">素材や形</div><div class="ch" id="of" role="group" aria-label="素材や形"></div><div id="op"></div></details><button class="k" id="oclr" style="margin-bottom:12px" hidden>選んだ条件を消す</button>
-<p class="sub" id="oc" style="margin-bottom:10px"></p><div class="g" id="og"></div>
+<div id="opd"></div><div id="ophw"><p class="sub" id="oc" style="margin-bottom:10px"></p><div class="g" id="og"></div></div>
 <div class="buy" style="margin-top:28px"><h3 id="oq"></h3><p class="sub">値段つきの商品一覧が、店のページで直接開きます。</p><div id="osh" style="margin-top:10px"></div></div></div></section>
 
 <section id="v-mix" hidden><h2>着回しを作る</h2><p class="sub" style="margin-bottom:12px">‹ › で入れ替えます。写真を押すと買える店が出ます。</p><div id="mg"></div><div class="r" style="margin-top:14px"><button class="k" id="mr">おまかせ</button><button class="k d" id="ms">この組み合わせを保存</button></div><p class="sub" id="mxm" aria-live="polite"></p><div id="mxl"></div></section>
@@ -195,23 +197,25 @@ const cs=[...new Set(D.photos.map(x=>x.city).filter(Boolean))];let city='';
 const street=()=>{$('cities').innerHTML=['',...cs].map(c=>`<button class="k" data-c="${E(c)}" aria-pressed="${c===city}">${E(c||'すべて')}</button>`).join('');const P=ph.filter(x=>x.city&&(!city||x.city===city));$('sgrid').innerHTML=P.slice(0,sl).map(card).join('');$('smore').hidden=P.length<=sl};$('smore').onclick=()=>{sl+=12;street()};
 $('cities').onclick=e=>{const b=e.target.closest('button');if(b){city=b.dataset.c;sl=8;street()}};street();
 let fl='';
-const wants=()=>{const K=Object.keys(FV.s).reverse(),n=K.length;document.querySelectorAll('[data-n][href]').forEach(a=>a.dataset.n=n);
+const wants=()=>{try{wants0()}catch(e){if(!(e instanceof ReferenceError))throw e;setTimeout(wants0)}};
+const wants0=()=>{const K=Object.keys(FV.s).reverse(),n=K.length;document.querySelectorAll('[data-n][href]').forEach(a=>a.dataset.n=n);
  if(fl&&!FV.lists.includes(fl))fl='';
  $('wmsg').textContent=n?'ログインはいりません。ハートを押すと仕分けを変えられます。':'写真のハートや、アイテムの「欲しいものリストに入れる」を押すと、ここに集まります。ログインはいりません。';
  $('wl').innerHTML=['',...FV.lists].map(l=>`<button class="k" data-fl="${E(l)}" aria-pressed="${l===fl}">${E(l||'すべて')} ${l?K.filter(k=>FV.s[k].l===l).length:n}</button>`).join('');
  $('wed').innerHTML=`<button class="k" data-ed="new">＋ リストを作る</button>`+(fl?`<button class="k" data-ed="ren">「${E(fl)}」の名前を変える</button>${FV.lists.length>1?`<button class="k" data-ed="del">このリストをなくす</button>`:''}`:'');
  $('wgrid').innerHTML=K.filter(k=>!fl||FV.s[k].l===fl).map(k=>{const v=FV.s[k],x=pa.find(x=>x.id===(k.startsWith('p:')?k.slice(2):v.p));
+  if(k.startsWith('g:')){const o={id:k.slice(2),n:v.t,p:v.pr,u:v.u,i:v.img,s:v.sh,f:v.f||'店'};return ptile(o).replace('</article>',`<p class="sub">${E(v.l)}</p></article>`)}
   if(k.startsWith('p:')&&x)return card(x,9).replace('</h3>',`</h3><p class="sub" style="margin:-4px 0 6px">${E(v.l)}</p>`);
   const it=v.i||[[v.t,v.q,v.qe]],rr=reg({t:v.t,n:'保存したアイテム。',i:it});
   return `<article class="c"><button class="im" data-r="${rr}" aria-label="${E(v.t)}をさがす">${x?`<img src="img/${E(IS(x))}.jpg" alt="" loading="lazy">`:`<div class="no">${E(v.t)}</div>`}<span>アイテム</span></button><button class="hrt" data-w="${E(k)}" aria-pressed="true" aria-label="仕分けを変える">${HT}</button><h3>${E(v.t)}</h3><p class="sub" style="margin:-4px 0 6px">${E(v.l)}</p><div class="b"><a href="${U(link(zo,it[0][1]))}" ${T}>ZOZO</a><a href="${U(link(ra,it[0][1]))}" ${T}>楽天</a><button data-r="${rr}">全店</button></div></article>`}).join('')};
 // お気に入りをURLの文字にする（端末の保存が消えても、このURLから戻せる）
 const B32='0123456789abcdefghijklmnopqrstuv',e32=u=>{let o='',b=0,n=0;for(const x of u){b=b<<8|x;n+=8;while(n>=5){n-=5;o+=B32[b>>n&31]}b&=(1<<n)-1}return n?o+B32[b<<5-n&31]:o},d32=t=>{const o=[];let b=0,n=0;for(const c of t){const v=B32.indexOf(c);if(v<0)throw 0;b=b<<5|v;n+=5;if(n>=8){n-=8;o.push(b>>n&255)}b&=(1<<n)-1}return new Uint8Array(o)};
 const zip=async(u,C)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer());
-const EX=()=>[FV.lists,Object.entries(FV.s).map(([k,v])=>{const l=FV.lists.indexOf(v.l);return k.startsWith('p:')?[l,k.slice(2)]:[l,v.t,v.q,v.p||'']}),MY,PF,SM];
+const EX=()=>[FV.lists,Object.entries(FV.s).map(([k,v])=>{const l=FV.lists.indexOf(v.l);return k.startsWith('g:')?[l,'g',k.slice(2),v.t,v.img,v.pr,v.u,v.sh,v.f]:k.startsWith('p:')?[l,k.slice(2)]:[l,v.t,v.q,v.p||'']}),MY,PF,SM];
 const pack=async()=>e32(await zip(new TextEncoder().encode(JSON.stringify(EX())),CompressionStream));
 const unpack=async t=>IM(JSON.parse(new TextDecoder().decode(await zip(d32(t),DecompressionStream))));
 const IM=([L,V,Y=[],F,X])=>{if(!PF[0].length&&Array.isArray(F)&&F.length===2)PF=F;if(!SM.length&&Array.isArray(X))SM=X;if(!MY.length&&Array.isArray(Y))MY=Y.filter(t=>typeof t==='string'&&sn(t));for(const n of L)if(typeof n==='string'&&!FV.lists.includes(n))FV.lists.push(n.slice(0,20));
- for(const v of V){const l=FV.lists.includes(L[v[0]])?L[v[0]]:FV.lists[0];if(v.length===2){const k='p:'+v[1],x=pa.find(x=>x.id===v[1]);if(x&&!on(k))FV.s[k]={l,t:x.t,i:x.i}}else{const k='i:'+v[2];if(!on(k))FV.s[k]={l,t:String(v[1]),q:String(v[2]),qe:'',p:String(v[3]||'')}}}};
+ for(const v of V){const l=FV.lists.includes(L[v[0]])?L[v[0]]:FV.lists[0];if(v[1]==='g'&&v.length>7){const k='g:'+v[2];if(!on(k)&&/^https:/.test(v[4])&&/^https:/.test(v[6]))FV.s[k]={l,t:String(v[3]),img:v[4],pr:+v[5]||0,u:v[6],sh:String(v[7]),f:v[8]||''}}else if(v.length===2){const k='p:'+v[1],x=pa.find(x=>x.id===v[1]);if(x&&!on(k))FV.s[k]={l,t:x.t,i:x.i}}else{const k='i:'+v[2];if(!on(k))FV.s[k]={l,t:String(v[1]),q:String(v[2]),qe:'',p:String(v[3]||'')}}}};
 const VW=()=>location.hash.slice(1).split('-my-')[0].replace(/^my-.*/,'want')||'items';
 // 自前の置き場所で開いたときだけ、お気に入りをサーバーに保存する（claude.aiの中では動かない）
 const SRV=/\.github\.io$/.test(location.hostname)||/[?&]srv=1/.test(location.search),API='https://uskrirzsonbbzkvaqurb.supabase.co/rest/v1/rpc/',KEY='sb_publishable_DEc1maFeIh3q2-ZlZSFzWg_VNGwdTVw';
@@ -231,7 +235,7 @@ const svShow=m=>{mode=m;const f=(ph,v,b)=>`<div class="nl"><input id="nli" maxle
  :m==='ren'?`<h2 id="svt">リストの名前を変える</h2>${f('名前',fl,'ren')}<div style="margin-top:12px">${close}</div>`
  :`<h2 id="svt">「${E(fl)}」をなくしますか？</h2><p class="sub">中の服は消えず、「${E(FV.lists.find(l=>l!==fl))}」に移ります。</p><div class="r" style="margin-top:12px"><button class="k d" data-sv="del">リストをなくす</button>${close}</div>`;
  if(!$('sv').open)$('sv').showModal()};
-const save=k=>{if(!on(k)){const l=k.startsWith('i:')?(FV.lists.includes(WL)||FV.lists.unshift(WL),WL):FV.lists.includes(FV.last)?FV.last:FV.lists[0],x=k.startsWith('p:')&&pa.find(x=>x.id===k.slice(2));FV.s[k]=x?{l,t:x.t,i:x.i}:{l,...MT[k]};}
+const save=k=>{if(!on(k)){const l=/^[ig]:/.test(k)?(FV.lists.includes(WL)||FV.lists.unshift(WL),WL):FV.lists.includes(FV.last)?FV.last:FV.lists[0],x=k.startsWith('p:')&&pa.find(x=>x.id===k.slice(2));FV.s[k]=x?{l,t:x.t,i:x.i}:{l,...MT[k]};}
  const ok=keep();sk=k;svShow('pick');if(!ok)$('svt').textContent='この画面を閉じると消えます（ブラウザーが保存を許可していません）'};
 $('sv').onclick=e=>{const t=e.target,p=t.closest('[data-pick]'),a=t.dataset.sv;if(t===$('sv')||a==='close')return $('sv').close();
  if(p){FV.s[sk].l=FV.last=p.dataset.pick;keep();return $('sv').close()}
@@ -261,7 +265,7 @@ let BG='';try{BG=localStorage.getItem('mode-bg')||''}catch{}const bgc=()=>`<div 
 const cap=(u,s)=>!u||!BG||!s.pp?u:u+(u.includes('?')?'&':'?')+s.pp+BG;
 const CO=D.colors.map(c=>({...c,r:new RegExp(c.m)})),TY=D.types.map(t=>{const m=new RegExp(t.m),x=t.x?new RegExp(t.x):null;return {...t,hit:i=>m.test(i[0]+' '+i[1])&&!(x&&x.test(i[0]+' '+i[1]))}});
 TY.forEach(t=>{t.p=ph.filter(x=>!x.cx).flatMap(x=>x.i.filter(t.hit).map(i=>({x,i}))).sort((a,b)=>rk(a.x)-rk(b.x))});
-let ty=null,sel={};
+let RD=null,ft0,ty=null,sel={};
 $('types').innerHTML=TY.map((t,j)=>`<button data-ty="${j}"><span><img src="img/${E(t.img)}.jpg" alt="" loading="lazy"></span>${E(t.t)}</button>`).join('');
 $('quick').innerHTML=TY.map((t,j)=>`<button data-ty="${j}"><img src="img/${E(t.img)}.jpg" alt="">${E(t.t.replace(/・.*/,''))}</button>`).join('');
 const item=()=>{const t=TY[ty];$('ti').hidden=!!t;$('one').hidden=!t;if(!t)return;
@@ -273,7 +277,7 @@ const item=()=>{const t=TY[ty];$('ti').hidden=!!t;$('one').hidden=!t;if(!t)retur
  $('op').innerHTML=bgc();
  const e=[c&&c.e,t.qe].filter(Boolean).join(' '),sq=[c&&c.t,sel.f,t.q].filter(Boolean).join(' ');$('osh').innerHTML=shopl(q,sq,e)+`<div style="margin-top:14px">${favB(q,q,e,(Z[0]||{x:{}}).x.id)}</div>`;
  $('oc').textContent=L.length?`${L.length}点。気に入ったものを押すと、買える店が出ます。`:'ぴったりの写真はまだありません。近いものを出しています。';
- $('og').innerHTML=Z.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:o.r??=reg({...o.x,s0:o.x.i.indexOf(o.i)})},t.t)).join('');};
+ $('og').innerHTML=Z.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:o.r??=reg({...o.x,s0:o.x.i.indexOf(o.i)})},t.t)).join('');if(RD)itemP();};
 item();
 $('pgrid').innerHTML=ph.filter(x=>x.pro).sort((a,b)=>rk(a)-rk(b)).map(card).join('');
 
@@ -321,6 +325,34 @@ $('v-mix').addEventListener('click',e=>{const t=e.target,v=t.closest('[data-mv]'
  else if(u){SM[u.dataset.mu].forEach(([p,q],j)=>{const k=MS[j]?MS[j].P.findIndex(o=>o.x.id===p&&o.i[1]===q):-1;if(k>=0)mxi[j]=k});mixd();scrollTo(0,0)}
  else if(d){SM=SM.filter((_,k)=>k!==+d.dataset.md);SV('mode-mx',SM);relink();mixd()}});mixd();
 const reall=()=>{homeG();mixd();reshl();if(PF[0].length){qn=QI.length;quiz()}};
+// 本物の商品（楽天市場・Yahoo!ショッピングの公式データ）。鍵が入るまでは写真の一覧だけを出す
+const FN='https://uskrirzsonbbzkvaqurb.supabase.co/functions/v1/hayalist-products?',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVza3Jpcnpzb25iYnprdmFxdXJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMDMzNTEsImV4cCI6MjExMzU3OTM1MX0.JQxdMtGpJ8XPYVdfvmsteBNxTkynNXLcfbuHZ2hCaBw';
+const api=o=>fetch(FN+new URLSearchParams(o),{headers:{Authorization:'Bearer '+AK,apikey:AK}}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const T0='target="_blank" rel="noopener"',GM={'靴':'558885','バッグ':'216131'},gid=t=>!t?'100371':GM[t.t]||(t.t==='小物・アクセサリー'?'':'100371'),NG=/メンズ|キッズ|ベビー|子供|こども|男の子|女の子|ジュニア|中古|古着|コスプレ|ペット|ハンガー|型紙|はぎれ|クリーニング|人形|ドール/;let PQ=0;
+const cln=n=>String(n).normalize('NFKC').replace(/【[^】]*】|\[[^\]]*\]|《[^》]*》|≪[^≫]*≫/g,' ').replace(/[★☆◆◇■□●○♪♡❤✨]+/g,' ').replace(/\s+/g,' ').trim()||String(n);
+const ndup=n=>cln(n).toLowerCase().replace(/送料無料|レディース|\d+%?off|sale|クーポン|公式|限定|[\s\-_/,.、。・()]/g,'').slice(0,16);
+const okP=(o,T)=>/^https:\/\//.test(o.i||'')&&/^https:\/\//.test(o.u||'')&&(!NG.test(o.n)||/レディース/.test(o.n)&&/メンズ/.test(o.n)&&!/キッズ|ベビー|子供|中古|古着|ペット/.test(o.n))&&T.every(t=>mt(t,o.n));
+const pk=o=>{const k='g:'+o.id;MT[k]={t:cln(o.n).slice(0,60),img:o.i,pr:o.p,u:o.u,sh:o.s,f:o.f};return k};
+const PP=new Map(),ptile=o=>{PP.set(o.id,o);const k=pk(o);return `<article class="pc"><button class="im" data-gp="${E(o.id)}" aria-label="${E(cln(o.n).slice(0,60))}"><img src="${U(o.i)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button><button class="hrt" data-w="${E(k)}" aria-pressed="${on(k)}" aria-label="お気に入りに保存">${HT}</button><small>${E(o.s)}</small><p>${E(cln(o.n))}</p><b>¥${(+o.p).toLocaleString()}</b></article>`};
+const VWB='<div class="vw" role="group" aria-label="一覧の大きさ"><button data-vw="1">大</button><button data-vw="2">中</button><button data-vw="3">小</button></div>',vwp=()=>document.querySelectorAll('button[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===document.body.dataset.vw));
+const plist=(box,q,g,none)=>{const T=toks(q),st={run:0,page:0,seen:new Set(),n:0,busy:0,end:0,sort:'',sel:'',wait:[]};
+ box.innerHTML=`<div class="pt"><div class="vw" role="group" aria-label="店の種類"><button data-ps="" aria-pressed="true">すべて</button><button data-ps="1" aria-pressed="false">セレクトショップ</button></div>${VWB}<select aria-label="並べ替え"><option value="">おすすめ順</option><option value="new">新しい順</option><option value="rev">人気順</option><option value="cheap">安い順</option><option value="high">高い順</option></select></div><div class="g"></div><p class="em" hidden style="padding:30px 0"></p><button class="k d mo" style="margin:20px auto 0;min-width:200px" hidden>もっと見る</button><p class="cr" hidden>商品情報：<a href="https://developers.rakuten.com/" ${T0}>Supported by Rakuten Developers</a>、<a href="https://developer.yahoo.co.jp/sitemap/" ${T0}>Webサービス by Yahoo! JAPAN</a>。値段と在庫は店のページが正しいものです。</p>`;
+ vwp();const G=box.querySelector('.g'),M=box.querySelector('.mo'),C=box.querySelector('.cr'),EM=box.querySelector('.em');
+ const add=(o,got,per)=>{if(!okP(o,T))return;const a=ndup(o.n),b=o.i.split('?')[0];if(st.seen.has(a)||st.seen.has(b))return;if(per&&(per[o.c]=(per[o.c]||0)+1)>(st.sel?30:4)){st.wait.push(o);return}st.seen.add(a);st.seen.add(b);got.push(o)};
+ const load=async()=>{if(st.busy||st.end)return;st.busy=1;const run=st.run,got=[];let bad=0;const sk=[...Array(6)].map(()=>{const e=document.createElement('div');e.className='sk';G.append(e);return e});
+  for(let tr=0;tr<3&&got.length<18&&!st.end;tr++){let d;try{d=await api({q,page:++st.page,...(g?{g}:{}),...(BG?{max:BG}:{}),...(st.sort?{sort:st.sort}:{}),...(st.sel?{sel:1}:{})})}catch{bad=1;st.page--;break}if(run!==st.run)return;const per={},w=st.wait.splice(0);for(const o of w)add(o,got,per);for(const o of d.items)add(o,got,per);if(!d.items.length||st.page>=30)st.end=1}
+  if(st.end)for(const o of st.wait.splice(0))add(o,got);
+  if(st.sort==='cheap')got.sort((a,b)=>a.p-b.p);if(st.sort==='high')got.sort((a,b)=>b.p-a.p);
+  sk.forEach(e=>e.remove());st.busy=0;st.n+=got.length;G.insertAdjacentHTML('beforeend',got.map(ptile).join(''));M.hidden=!!st.end||!st.n;C.hidden=!st.n;EM.hidden=!!st.n;if(!st.n){EM.textContent=bad?'商品を読み込めませんでした。少し待ってからもう一度開いてください。':'この条件の商品は見つかりませんでした。色や予算をゆるめてみてください。';none&&none()}};
+ const reset=()=>{st.run++;st.page=st.n=st.busy=st.end=0;st.wait=[];st.seen.clear();G.innerHTML='';EM.hidden=M.hidden=C.hidden=true;load()};
+ M.onclick=load;box.querySelector('select').onchange=e=>{st.sort=e.target.value;reset()};box.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{st.sel=b.dataset.ps;box.querySelectorAll('[data-ps]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+ G.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.closest('.pc')?.remove()},true);
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&!M.hidden&&st.page<12)load()},{rootMargin:'600px'}).observe(M);load()};
+let ipq='';const itemP=()=>{const t=TY[ty];if(!RD||!t){$('opd').innerHTML='';$('ophw').hidden=false;ipq='';return}const c=CO[sel.c],q=[c&&c.t,sel.l,sel.f,t.q.replace(/ ?レディース/,'')].filter(Boolean).join(' '),k=q+BG;if(k===ipq)return;ipq=k;$('ophw').hidden=true;plist($('opd'),q,gid(t),()=>{$('ophw').hidden=false})};
+const openG=o=>{const k=pk(o);$('sheet').innerHTML=`<div class="sh"><div class="p" style="background:#fff"><img src="${U(o.i)}" alt="" style="object-fit:contain" referrerpolicy="no-referrer"></div><div class="in"><p class="sub">${E(o.s)}</p><h2 id="dt" style="font-size:18px;font-weight:500">${E(cln(o.n))}</h2><p style="font-size:24px;font-weight:700;margin:8px 0 14px">¥${(+o.p).toLocaleString()}</p><a class="k d" style="min-height:54px;font-size:16px" ${T0} href="${U(o.u)}">この商品を買う（${E(o.f)}）</a><button class="k" style="width:100%;margin-top:8px" data-w="${E(k)}" data-n="この商品" aria-pressed="${on(k)}">${on(k)?LB[1]:LB[0]}この商品</button><p class="sub" style="margin-top:14px">値段、サイズ、在庫は店のページで確かめてください。</p></div></div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(b){const o=PP.get(b.dataset.gp);if(o)openG(o)}});
+const findP=q=>{if(!RD||!q||!toks(q).length)return;const h=$('hr').querySelector('h2');if(!h||h.dataset.p||$('hr').querySelector('a.k.d'))return;const b=document.createElement('div');b.id='spd';h.dataset.p=1;const old=[...$('hr').children].filter(x=>x!==h);h.textContent=`「${q}」の商品`;h.after(b);old.forEach(x=>{x.hidden=true;x.style.display='none'});plist(b,q,gid(TY.find(t=>t.hit([q,q]))),()=>old.forEach(x=>{x.hidden=false;x.style.display=''}))};
+if(SRV)api({ping:1}).then(r=>{RD=r.r||r.y?r:null;if(RD){itemP();const v=$('hi').value.trim();if(v){find(v);findP(v)}}}).catch(()=>{});
 const bu=sn('BUYMA');
 $('mz').innerHTML=D.maisons.map(x=>`<article><b>${E(x.e)}</b><span class="sub">${E(x.t)}</span><p>${E(x.n)}</p><div class="r"><a class="k d" ${T} href="${U(x.u)}">ルックの写真を見る</a><a class="k" ${T} href="${U(link(bu,x.t+' レディース'))}">BUYMAで買う</a></div></article>`).join('');
 $('hz').innerHTML=D.maisons.map(x=>`<a ${T} href="${U(x.u)}">${E(x.e)}</a>`).join('');
@@ -332,7 +364,7 @@ const find=q=>{const TQ=toks(q);$('hm').hidden=!!q;$('hr').hidden=!q;if(!q)retur
  +(L.length?`<div class="g">${L.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:reg({...o.x,s0:o.x.i.indexOf(o.i)})},ty0(o.i))).join('')}</div>`:G.length?`<div class="g">${G.map(card).join('')}</div>`:M.length||B.length?'':'<p>この写真はまだありません。下の店では商品が見つかるかもしれません。</p>')
  +(W.length?`<h3 class="sec">関連する流行</h3><div class="r">${W.map(o=>`<button class="k" data-r="${o.r}">${E(o.x.t)}</button>`).join('')}</div>`:'')
  +(M.length||B.length||G.length?'':`<h3 class="sec">店の商品一覧で見る</h3>${shopl(q,q,TQ.map(t=>(CO.find(c=>c.r.source===t.m.source)||{}).e).filter(Boolean).concat((TY.find(t=>t.hit([q,q]))||{}).qe||[]).join(' ')||q)}`)};
-$('hq').onsubmit=e=>{e.preventDefault();$('hi').blur();const v=$('hi').value.trim();if(v){HQ=[v,...HQ.filter(x=>x!==v)].slice(0,6);SV('mode-hq',HQ)}find(v);$('hs').hidden=true;scrollTo(0,0)};$('hi').onfocus=()=>{$('hs').innerHTML=[...new Set([...HQ,'レース','黒 コート','ワイドパンツ','ニット','サテン スカート','ブーツ','バッグ','白 シャツ'])].slice(0,10).map(w=>`<button type="button" class="k" data-sq="${E(w)}">${E(w)}</button>`).join('');$('hs').hidden=false};$('hi').oninput=()=>find($('hi').value.trim());
+$('hq').onsubmit=e=>{e.preventDefault();$('hi').blur();const v=$('hi').value.trim();if(v){HQ=[v,...HQ.filter(x=>x!==v)].slice(0,6);SV('mode-hq',HQ)}clearTimeout(ft0);find(v);findP(v);$('hs').hidden=true;scrollTo(0,0)};$('hi').onfocus=()=>{$('hs').innerHTML=[...new Set([...HQ,'レース','黒 コート','ワイドパンツ','ニット','サテン スカート','ブーツ','バッグ','白 シャツ'])].slice(0,10).map(w=>`<button type="button" class="k" data-sq="${E(w)}">${E(w)}</button>`).join('');$('hs').hidden=false};$('hi').oninput=()=>{const v=$('hi').value.trim();find(v);clearTimeout(ft0);ft0=setTimeout(()=>findP(v),700)};
 let cur,ix=0;
 const reshl=()=>document.querySelectorAll('.shl').forEach(d=>{d.outerHTML=shopl(...JSON.parse(d.dataset.a))});
 const shops=()=>{const [n,q,e]=cur.i[ix];$('buy').innerHTML=(cur.i.length>1?`<div class="ch" style="margin-top:10px">${cur.i.map((i,j)=>`<button class="k" data-i="${j}" aria-pressed="${j===ix}">${E(i[0])}</button>`).join('')}</div>`:'')
@@ -353,7 +385,7 @@ document.addEventListener('click',e=>{const t=e.target,w=t.closest('[data-w]');i
  if(t.id==='oclr'){sel={};item();return}
  if(y){ty=+y.dataset.ty;sel=hc>=0&&y.closest('#quick')?{c:hc}:{};item();if($('dlg').open)$('dlg').close();if(VW()!=='items')location.hash='items'+(code?'-my-'+code:'');scrollTo(0,0);return}
  if(t.id==='back'){ty=null;item();scrollTo(0,0);return}
- if(p1){const v=p1.dataset.sp;BG=BG===v?'':v;try{localStorage.setItem('mode-bg',BG)}catch{}const sx=p1.parentElement.scrollLeft;reshl();item();document.querySelectorAll('.bgc').forEach(d=>{d.outerHTML=bgc()});document.querySelectorAll('.bgc .ch').forEach(d=>d.scrollLeft=sx);return}
+ if(p1){const v=p1.dataset.sp;BG=BG===v?'':v;try{localStorage.setItem('mode-bg',BG)}catch{}const sx=p1.parentElement.scrollLeft;reshl();item();if($('spd')){const v=$('hi').value.trim();find(v);findP(v)}document.querySelectorAll('.bgc').forEach(d=>{d.outerHTML=bgc()});document.querySelectorAll('.bgc .ch').forEach(d=>d.scrollLeft=sx);return}
  if(c1||l1||f1){const [k,v]=c1?['c',+c1.dataset.sc]:l1?['l',l1.dataset.sl]:['f',f1.dataset.sf],w=(c1||l1||f1).parentElement,sx=w.scrollLeft;sel[k]=sel[k]===v?undefined:v;item();w.scrollLeft=sx;return}
  const b=t.closest('[data-r]'),i=t.closest('[data-i]'),k=t.closest('[data-k]'),a=t.closest('[data-a]');
  if(b)open(b.dataset.j===undefined?R[b.dataset.r]:{...R[b.dataset.r],s0:+b.dataset.j});else if(i){ix=+i.dataset.i;shops()}else if(k)go('fk',k.dataset.k);else if(a)go('fa',a.dataset.a);else if(t===$('dlg')||t.id==='x')$('dlg').close()});
