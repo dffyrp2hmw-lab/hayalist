@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>HAYALIST</title>
+<meta name="claude:search" content="HAYALIST（ハヤリスト）は、女性ファッションの写真から服をさがせる日本語サイト。着こなし写真を国、年代、種類で絞り込み、写真を押すと着ているアイテムごとに通販やセレクトショップへ進める。気に入った写真やアイテムはログインなしで保存し、自分で作ったリストに仕分けできる。攻めた着こなしや注目の若手デザイナー、街角の装い、次に来る流行、色と生地、コレクション、雑誌の情報も切り替えて見られる。白地に写真が並ぶ、ピンタレストやスナップサイトのような見た目。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121415);--ink:light-dark(#1b1a1a,#f1efec);--sub:light-dark(#5d5957,#b5b0ab);--line:light-dark(#dddad7,#35393b);--soft:light-dark(#f1f7f7,#1c2223);--hot:light-dark(#c0231a,#ff8a7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;line-break:strict}
+h2,h3,h4,p{margin:0}h2{font-size:22px;line-height:1.4}h3{font-size:18px;line-height:1.45}h4{font-size:15px;margin:18px 0 8px}
+a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.sub,.src{color:var(--sub);font-size:14px}.src{display:inline-block;padding:4px 0}
+.w{max-width:1320px;margin:auto;padding-inline:max(12px,2.4vw)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:54px}.logo{font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap}.logo small{font-size:13px;margin-left:8px;color:var(--sub)}.logo i{font-style:normal;color:var(--hot)}header span{font-size:14px;color:var(--sub)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .w{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 11px;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}nav a[aria-current]{font-weight:700;border-color:var(--ink)}
+main{padding-block:12px 96px;min-height:70vh}main>section[hidden],.k[hidden]{display:none}
+#quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 12px;padding:0 12px}#quick button{display:flex;flex-direction:column;align-items:center;text-align:center;flex:none;width:76px;border:0;background:none;padding:0;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer}#quick img{width:64px;height:64px;border-radius:50%;margin:0 auto 5px}
+.lb{font-size:13px;font-weight:700;color:var(--sub);margin:10px 0 4px}.tl{display:flex;gap:8px;margin-bottom:10px}#q{margin-bottom:10px}#adv[hidden]{display:none}.tl{justify-content:space-between;margin-top:12px}
+.vw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}.vw button{min-height:44px;border:0;background:var(--bg);padding:0 11px;font-size:14px;font-weight:700;cursor:pointer}.vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.vr{display:flex;justify-content:flex-end;margin-bottom:10px}
+.wr{display:none;list-style:none;margin:10px 0 0;padding:0}.wr button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;border:0;border-top:1px solid var(--line);background:none;font-weight:700;cursor:pointer;text-align:start;padding:0}.wr button::after{content:"買える店";color:var(--hot);font-size:14px;font-weight:500;flex:none;margin-left:10px}.nt{display:none}
+[data-vw="1"] .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}[data-vw="1"] .c h3{font-size:22px}[data-vw="1"] .c .wr,[data-vw="1"] .c .nt{display:block}[data-vw="1"] .c .b{display:none}
+[data-vw="3"] .g{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 6px}[data-vw="3"] .c .b,[data-vw="3"] .im span{display:none}[data-vw="3"] .c h3{font-size:13px;font-weight:500;line-height:1.35;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}[data-vw="3"] .hrt{right:0;top:0;background:none}[data-vw="3"] .hrt svg{stroke:#fff;filter:drop-shadow(0 0 2px #000)}[data-vw="3"] .hrt[aria-pressed=true] svg{stroke:#fff}
+@media(max-width:760px){[data-vw="1"] .g{grid-template-columns:1fr}[data-vw="3"] .g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){[data-vw="3"] .g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.f{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;gap:8px;margin-bottom:10px}
+select,input{height:46px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 10px}
+.c .im{display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--soft);cursor:pointer;position:relative}
+.im span{position:absolute;left:8px;bottom:8px;background:#fff;color:#1b1a1a;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px}
+.big{grid-template-columns:repeat(4,minmax(0,1fr))}.c{position:relative}.hrt{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:#fffd;cursor:pointer;display:grid;place-items:center}.hrt svg{width:22px;fill:none;stroke:#1b1a1a;stroke-width:2}.hrt[aria-pressed=true] svg{fill:#d6281e;stroke:#d6281e}#wn{font-style:normal;font-size:13px;margin-left:4px;color:var(--hot)}
+.c h3{font-size:16px;margin:8px 0 6px}.b{display:flex;gap:6px}
+.b a,.b button,.k{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;font-size:14px;font-weight:700;cursor:pointer;padding:0 12px;text-align:center;line-height:1.3}
+.b>*{flex:1;padding:0 2px!important;white-space:nowrap}.b button,.k[aria-pressed=true],.k.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b a:hover,.k:hover{border-color:var(--ink)}
+.r{display:flex;flex-wrap:wrap;gap:8px}
+.l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.l article{padding:16px 0;border-top:1px solid var(--line)}.l .k{display:inline-flex;margin-top:4px}
+.l b.n{font-size:26px;line-height:1.2;color:var(--hot);display:block}
+.sec{margin:34px 0 12px}
+@media(max-width:1000px){.g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.g{grid-template-columns:repeat(3,minmax(0,1fr))}.l{grid-template-columns:1fr}}
+@media(max-width:520px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}select{padding:0 4px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:760px){#hot,#tips,#young,#snaps,#fabs,#shapes,#falls{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-12px;padding:10px 12px}#hot article,#tips article,#young article,#snaps article,#fabs article,#shapes article,#falls article{flex:0 0 76vw;scroll-snap-align:center;border:1px solid var(--line);border-radius:12px;padding:14px}}
+
+:root{--bg:light-dark(#fff,#101112);--ink:light-dark(#111,#f3f2f0);--sub:light-dark(#5f5f5f,#b3b3b0);--line:light-dark(#e2e2e0,#323436);--soft:light-dark(#f4f4f2,#1a1b1c);--hot:light-dark(#111,#f3f2f0)}
+
+.c .im,#types span,#quick img,.b a,.b button,.k,select,input,.vw,.buy,dialog,#sv,#mn,.sw button,#bars,#bk,.nl input{border-radius:0!important}
+.logo{letter-spacing:.02em}.im span{border-radius:0;left:0;bottom:0;font-weight:500;padding:2px 8px}
+h2{font-size:20px;font-weight:700}.buy{padding:16px}.k,.b a,.b button{font-weight:500}
+.src{text-decoration:underline;text-underline-offset:3px}
+#hq{display:flex;border-bottom:1.5px solid var(--ink);margin-bottom:18px}#hq input{border:0;padding:0;height:50px;background:none;font-size:17px}#hq input:focus-visible{outline:0}#hq:focus-within{border-bottom-width:3px;margin-bottom:16.5px}#hq button{flex:none;border:0;background:none;width:50px;display:grid;place-items:center;cursor:pointer}#hq svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.row{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:4px 12px}.row a,.row button{flex:none;border:0;background:none;padding:0;min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;letter-spacing:.02em}
+#mz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}#mz article{border-top:1px solid var(--line);padding:18px 0 20px}#mz b{display:block;font-size:27px;line-height:1.15;font-weight:700;letter-spacing:.01em}#mz p{margin:4px 0 12px}
+@media(max-width:760px){#mz{grid-template-columns:1fr}}
+.sl{list-style:none;margin:0;padding:0}.sl a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid var(--line);text-decoration:none;font-weight:700}.sl a::after{content:"→";font-weight:400}.sl li:last-child a{border-bottom:1px solid var(--line)}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.sl li:nth-last-child(2):nth-child(odd) a{border-bottom:1px solid var(--line)}.sl a{font-size:15px;font-weight:500!important}
+.st{flex:none;width:44px;min-height:44px;border:0;background:none;cursor:pointer;font-size:20px;line-height:1;padding:0;color:var(--sub)}.st[aria-pressed=true]{color:var(--ink)}.sl li{display:flex;border-top:1px solid var(--line)}.sl li a{flex:1;border:0!important}.sl a::after{content:none!important}#rvl button{flex:none;width:104px;border:0;background:none;padding:0;text-align:start;font-size:13px;line-height:1.4;cursor:pointer}#rvl img{aspect-ratio:3/4;height:auto;margin-bottom:5px}
+.td{display:grid;grid-template-columns:42% 1fr;width:100%;border:0;padding:0;background:var(--soft);text-align:start;cursor:pointer;margin-bottom:18px}.td img{aspect-ratio:4/5;height:auto}.td div{padding:16px;align-self:center}.td b{display:block;font-size:21px;line-height:1.4;margin:4px 0 8px}.td u{text-underline-offset:4px;font-weight:700}
+#mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.sl2 .p{position:relative;aspect-ratio:1;overflow:hidden;background:var(--soft)}.sl2 .p>button:first-child{border:0;padding:0;width:100%;height:100%;cursor:pointer;background:none}.sl2 .n{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-size:13px;line-height:1.35;border:1px solid var(--line);border-top:0;min-height:52px}.sl2 .n button{border:0;background:none;height:52px;font-size:22px;cursor:pointer}.sl2 .p span{position:absolute;left:0;top:0;background:#fff;color:#111;font-size:13px;padding:2px 8px}
+.mxs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 8px}.mxs img{aspect-ratio:3/4;height:auto}
+#qz .p{max-width:420px;margin:12px auto;aspect-ratio:3/4;overflow:hidden}#qz .r{justify-content:center;max-width:420px;margin:auto}#qz .r .k{flex:1;min-height:56px;font-size:17px}
+@media(min-width:760px){#mg{grid-template-columns:repeat(5,minmax(0,1fr))}.td{max-width:640px}}
+@media(max-width:640px){.sh .p{height:36dvh!important}}
+.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sim button{border:0;padding:0;background:var(--soft);aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.z img{transition:none}.zl img{transform:scale(1.5);transform-origin:50% 82%}.zu img{transform:scale(1.3);transform-origin:50% 28%}
+#fl summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;border-block:1px solid var(--line);list-style:none}#fl summary::-webkit-details-marker{display:none}#fl summary::after{content:"＋";font-weight:400}#fl[open] summary::after{content:"－"}#fl{margin:12px 0 16px}
+</style></head><body>
+<header><div class="w"><b class="logo">HAYALIST<small>ハヤリスト</small></b><span id="date">読み込み中</span></div></header>
+<nav aria-label="メニュー"><div class="w" id="nav"><a href="#items">アイテム</a><a href="#shows">ハイブランド</a><a href="#photos">着こなし</a><a href="#mix">着回し</a><a href="#want" data-n="0">お気に入り</a><a href="#next">次に来る</a><a href="#pro">刺激</a><a href="#news">今日のニュース</a><a href="#world">国と年代</a><a href="#color">色・生地・形</a><a href="#street">街角</a><a href="#shops">店と雑誌</a></div></nav>
+<main class="w">
+<section id="v-photos" hidden><div class="lb">アイテム</div><div id="quick" role="group" aria-label="アイテムからさがす"></div><div class="lb">色</div><div class="cl" id="qc" role="group" aria-label="色でさがす"></div>
+<div class="tl"><button class="k" id="qt" aria-expanded="false" aria-controls="adv">しぼりこむ</button><div class="vw" role="group" aria-label="写真の並べ方"><button data-vw="1">1枚ずつ</button><button data-vw="2">ふつう</button><button data-vw="3">細かく</button></div></div><div id="adv" hidden><div class="f"><select id="fk" aria-label="国"></select><select id="fa" aria-label="年代"></select><select id="fc" aria-label="種類"></select></div><input id="q" type="search" placeholder="ことばで：コート、レース など" aria-label="ことばでさがす" autocomplete="off"></div><button class="k" id="clr" hidden style="margin-bottom:10px">選んだ条件を消す</button>
+<p class="sub" id="cnt" aria-live="polite" style="margin-bottom:8px"></p><div class="g" id="grid"></div><button class="k d" id="more" style="margin:20px auto 0;min-width:200px">写真をもっと見る</button>
+<div id="cs" class="buy" hidden></div>
+<h2 class="sec">流行のことばからさがす</h2><div class="r" id="words"></div>
+<p class="sub" style="margin-top:22px">写真はその流行に近い着こなしのイメージで、写っている品そのものの販売ページではありません。写真提供：Unsplash（撮影者名は写真を開くと見られます）。</p></section>
+
+<style>#types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px}#types button{display:flex;flex-direction:column;border:0;padding:0;background:none;cursor:pointer;text-align:start;font-weight:700}#types span{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;margin-bottom:6px;background:var(--soft)}#types small{margin:0!important;color:var(--sub);font-weight:400;font-size:13px;margin-left:4px;white-space:nowrap}
+.cl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:4px 12px}.cl button{flex:none;width:58px;border:0;background:none;padding:4px 0;font-size:13px;cursor:pointer;line-height:1.3}.cl i{display:block;width:38px;height:38px;border-radius:50%;margin:0 auto 5px;border:1px solid #8888}.cl button[aria-pressed=true]{font-weight:700}.cl button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px}
+.ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 0;padding:0 12px}.ch .k{flex:none}
+.buy{background:var(--soft);border-radius:14px;padding:14px;margin:14px 0 18px}.buy h3{margin-bottom:8px}.buy .r{gap:6px}
+@media(max-width:760px){#types{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+<section id="v-items"><div id="ti"><form id="hq" role="search"><input id="hi" type="search" placeholder="レース スカート、黒 コート" aria-label="服をさがす" autocomplete="off" enterkeyhint="search"><button aria-label="さがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button></form><div class="ch" id="hs" hidden style="margin-bottom:16px"></div>
+<div id="hr" hidden></div><div id="hm"><div id="td"></div><div id="types"></div><h2 class="sec">見せ方からさがす</h2><div class="ch" id="ft"></div><h2 class="sec">自分に合わせる</h2><div class="r"><a class="k d" href="#quiz" data-go="quiz">好み診断（12枚）</a><a class="k" href="#mix" data-go="mix">着回しを作る</a></div><div id="rv" hidden><h2 class="sec">最近見たもの</h2><div class="ch" id="rvl"></div></div><h2 class="sec">ハイブランドの最新コレクション</h2><div class="row" id="hz"></div><h2 class="sec" id="hgt">いま流行のアイテム</h2><div class="g" id="hg"></div></div></div>
+<div id="one" hidden><button class="k" id="back">← アイテム一覧</button><h2 id="ot" style="margin:14px 0 6px;font-size:26px"></h2><div class="cl" id="ocl" role="group" aria-label="色"></div>
+<details id="fl"><summary>丈・素材・予算でしぼる</summary><div class="lb" id="ll">丈</div><div class="ch" id="ol" role="group" aria-label="丈"></div><div class="lb">素材や形</div><div class="ch" id="of" role="group" aria-label="素材や形"></div><div id="op"></div></details><button class="k" id="oclr" style="margin-bottom:12px" hidden>選んだ条件を消す</button>
+<p class="sub" id="oc" style="margin-bottom:10px"></p><div class="g" id="og"></div>
+<div class="buy" style="margin-top:28px"><h3 id="oq"></h3><p class="sub">値段つきの商品一覧が、店のページで直接開きます。</p><div id="osh" style="margin-top:10px"></div></div></div></section>
+
+<section id="v-mix" hidden><h2>着回しを作る</h2><p class="sub" style="margin-bottom:12px">‹ › で入れ替えます。写真を押すと買える店が出ます。</p><div id="mg"></div><div class="r" style="margin-top:14px"><button class="k" id="mr">おまかせ</button><button class="k d" id="ms">この組み合わせを保存</button></div><p class="sub" id="mxm" aria-live="polite"></p><div id="mxl"></div></section>
+<section id="v-quiz" hidden><div id="qz"></div></section>
+<section id="v-pro" hidden><h2>攻めた着こなし</h2><p class="sub" style="margin-bottom:10px">スタイリングの引き出しになる、形と布と色の強い写真。</p><div class="vr"><div class="vw" role="group" aria-label="写真の並べ方"><button data-vw="1">1枚ずつ</button><button data-vw="2">ふつう</button><button data-vw="3">細かく</button></div></div><div class="g big" id="pgrid"></div>
+<h2 class="sec">世界で指名買いされている品</h2><p class="sub">Lyst Indexの2026年7〜9月の人気商品、上位7点。</p><div class="l" id="hot"></div>
+<h2 class="sec">明日の撮影で試せる組み方</h2><div class="l" id="tips"></div>
+<h2 class="sec">買い付け担当者や編集者が注目する新しい名前</h2><div class="l" id="young"></div></section>
+
+<section id="v-want" hidden><h2>お気に入り</h2><p class="sub" id="sst" aria-live="polite"></p><p class="sub" id="wmsg" style="margin-bottom:10px"></p><div class="r" id="wl"></div><div class="r" id="wed" style="margin-top:10px"></div><div class="buy" id="mine" hidden><h3>消えないように、自分専用リンクを残す</h3><p class="sub">iPhoneでは、Safariが保存した内容を消すことがあります。次からはこのリンクで開いてください。今のお気に入りと仕分けがリンクの中に入っているので、開けば元に戻ります。保存を増やしたら、もう一度コピーしてください。</p><input id="mu" readonly aria-label="自分専用リンク" style="margin:10px 0 8px"><button class="k d" id="mc">自分専用リンクをコピー</button><p class="sub" id="mm" aria-live="polite" style="margin-top:6px"></p></div><div class="vr" style="margin:16px 0 0"><div class="vw" role="group" aria-label="写真の並べ方"><button data-vw="1">1枚ずつ</button><button data-vw="2">ふつう</button><button data-vw="3">細かく</button></div></div><div class="g" id="wgrid" style="margin-top:16px"></div>
+<details style="margin-top:28px"><summary style="cursor:pointer;min-height:44px;font-weight:700">別のスマホやパソコンに移す</summary><p class="sub">「コピー」で出た文字を、移したい端末のこの画面に貼り付けて「読み込む」を押します。</p><textarea id="bk" aria-label="お気に入りの引っ越し用の文字" rows="3"></textarea><div class="r" style="margin-top:8px"><button class="k" id="bc">コピー</button><button class="k" id="bi">読み込む</button></div><p class="sub" id="bm" aria-live="polite"></p></details></section>
+<style>#bk,.nl input{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:inherit}.nl .k{flex:none}.nl{display:flex;gap:8px;margin-top:12px}
+.no{display:grid;place-items:center;height:100%;padding:12px;font-weight:700}#sv{width:min(100%,520px);border-radius:16px 16px 0 0;margin:auto auto 0;padding:18px 16px 24px}#sv h2{font-size:19px;margin-bottom:12px}</style>
+
+<section id="v-street" hidden><div class="r" id="cities" style="margin-bottom:14px"></div><div class="g" id="sgrid"></div><button class="k d" id="smore" style="margin:20px auto 0;min-width:200px">写真をもっと見る</button><h2 class="sec">最新の街角スナップ記事</h2><p class="sub">本物のスナップ写真は、各記事で見られます。</p><div class="l" id="snaps"></div></section>
+
+<section id="v-next" hidden><h2>次に来そうな服</h2><p class="sub">2027年の予測と市場データから。予測なので外れることもあります。</p><div class="l" id="nx"></div></section>
+<section id="v-news" hidden><h2>今日の注目</h2><div class="l" id="picks"></div><h2 class="sec">過去の注目</h2><div id="arc" class="sub"></div></section>
+<section id="v-world" hidden><h2>年代別</h2><div class="l" id="ages"></div><h2 class="sec">国別</h2><div class="l" id="nations"></div></section>
+
+<style>#bars{display:flex;height:120px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}#bars i{flex-basis:0}#barl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-bottom:20px}#barl i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin-right:5px;border-radius:50%}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0 18px}.sw button{border:0;border-radius:10px;height:78px;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;padding:6px}
+.bar{display:grid;grid-template-columns:3em 1fr;gap:3px 8px;align-items:center;font-size:14px;margin:6px 0}.bar span{display:flex;align-items:center;gap:8px}.bar i{height:12px;background:var(--line);border-radius:3px}.bar i.o{background:var(--hot)}</style>
+<section id="v-color" hidden><h2>色：黒が最多、白も急増</h2><p class="sub">2027年春夏の女性コレクション13,278ルックで使われた割合（T-Fashion調べ）。下の色を押すと、その色の服をさがせます。</p><div id="bars"></div><div id="barl"></div><div id="pals"></div><p class="sub">色は画面上の近い色です。</p>
+<h2 class="sec">生地：綾織が最多、サテンが急上昇</h2><div class="l" id="fabs"></div><h2 class="sec">形：膝丈スカートが倍増、太いパンツは後退</h2><p class="sub">棒は全ルックに占める割合（2026年春夏と2027年春夏）。</p><div class="l" id="shapes"></div><h3 class="sec">減っている形と素材</h3><div class="l" id="falls"></div></section>
+<section id="v-shows" hidden><h2>ハイブランドの最新コレクション</h2><p class="sub" style="margin-bottom:12px">2027年春夏。写真はFASHIONSNAPの記事で見られます。</p><div id="mz"></div><h2 class="sec">パリコレと世界のコレクション</h2><p class="sub">2026年8〜10月に発表された2027年春夏の女性コレクション。</p><div class="l" id="shw"></div></section>
+<section id="v-shops" hidden><h2>通販とセレクトショップ</h2><div id="shopl"></div><h2 class="sec">雑誌とメディア</h2><p class="sub">公式サイトへのリンク。年代は目安です。</p><div class="l" id="mags"></div>
+<p class="sub" style="margin-top:26px">記事は公開情報を短くまとめ、出典へリンクしています。国や年代のしるしには、編集で判断したものがあります。ショップとの提携や広告はありません。</p></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,920px);max-width:none;max-height:94dvh;margin:auto;border-radius:16px;overflow:auto}dialog::backdrop{background:#000a}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.sh .p{position:sticky;top:0;height:min(94dvh,620px)}.in{padding:20px 20px 28px}.in h2{margin-right:52px}
+#x{position:sticky;float:right;top:10px;margin:10px 10px -58px 0;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:#1b1a1a;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+@media(max-width:640px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}.sh{grid-template-columns:1fr}.sh .p{position:static;height:44dvh}.sh .p img{object-position:50% 25%}.in{padding:14px 14px 24px}}
+</style>
+<style>#bar{display:none}nav a[data-n]:not([data-n="0"])::after{content:" " attr(data-n)}
+@media(max-width:760px){nav{display:none}#bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}#bar>*{border:0;background:none;text-decoration:none;font-size:13px;font-weight:500;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;cursor:pointer;position:relative}#bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#bar [aria-current]{font-weight:700;color:var(--hot)}#bar [data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:5px;left:calc(50% + 7px);background:#c0231a;color:#fff;font-size:13px;line-height:18px;min-width:18px;border-radius:9px;text-align:center;padding:0 4px}main{padding-bottom:110px!important}}
+#mn{width:min(100%,520px);border-radius:16px 16px 0 0;margin:auto auto 0;padding:18px 16px 28px}#mn .r a{flex:1 1 44%}</style>
+<div id="bar" role="navigation" aria-label="おもなメニュー"><a href="#items"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg>さがす</a><a href="#shows"><svg viewBox="0 0 24 24"><path d="M9 3l-6 4 2 4 2-1v11h10V10l2 1 2-4-6-4c-1 2-5 2-6 0z"/></svg>ブランド</a><a href="#photos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 16l5-5 5 5 3-3 5 5"/></svg>着こなし</a><a href="#want" data-n="0"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z"/></svg>お気に入り</a><button id="mb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>メニュー</button></div>
+<dialog id="mn" aria-labelledby="mt"><h2 id="mt" style="margin-bottom:12px">メニュー</h2><div class="r"><a class="k" href="#mix">着回しを作る</a><a class="k" href="#quiz">好み診断</a><a class="k" href="#pro">刺激</a><a class="k" href="#street">世界の街角</a><a class="k" href="#next">次に来る</a><a class="k" href="#news">今日のニュース</a><a class="k" href="#world">国と年代</a><a class="k" href="#color">色・生地・形</a><a class="k" href="#shows">コレクション</a><a class="k" href="#shops">店と雑誌</a><button class="k" style="flex:1 1 44%">閉じる</button></div></dialog>
+<dialog id="sv" aria-labelledby="svt"></dialog>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="閉じる">×</button><div id="sheet"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+H=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:'#8c8d8c',U=u=>/^https?:\/\//.test(u)?E(u):'#',en=encodeURIComponent,T='target="_blank" rel="noopener"',
+src=x=>x.u?`<a class="src" href="${U(x.u)}" ${T}>出典：${E(x.s)}</a>`:'',
+dark=c=>{const n=parseInt(H(c).slice(1,7),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<140};
+// ZOZOTOWNの検索はShift_JISなので、デコーダーから逆引き表を作る
+let SJ;const sjis=t=>{if(!SJ){SJ=new Map();const d=new TextDecoder('shift_jis');for(let a=0x81;a<0xfd;a++){if(a>0x9f&&a<0xe0)continue;for(let b=0x40;b<0xfd;b++){if(b===0x7f)continue;const c=d.decode(new Uint8Array([a,b]));if(c.length===1&&c!=='\ufffd'&&!SJ.has(c))SJ.set(c,[a,b])}}}
+return [...t].map(c=>c===' '?'+':c<'\x7f'?en(c):(SJ.get(c)||[]).map(n=>'%'+n.toString(16).toUpperCase().padStart(2,'0')).join('')).join('')};
+const link=(s,q,e)=>s.tpl?s.tpl.replace('{sjis}',()=>sjis(q)).replace('{ql}',()=>en(q+' レディース')).replace('{q}',()=>en(q)).replace('{e}',()=>en(e||q)):s.h;
+
+function start(D){
+const N=Object.fromEntries(D.countries.map(c=>[c.id,c.t.replace(/（.*/,'')])),A=Object.fromEntries(D.ages.map(a=>[a.id,a.t]));
+const [y,m,d]=D.updated.split('-').map(Number),now=new Date(),old=(now-new Date(y,m-1,d))/864e5>3;
+$('date').textContent=`${m}月${d}日 更新`+(old?'（更新が遅れています）':'');
+const SA=D.shops.flatMap(g=>g.l),sn=n=>SA.find(s=>s.t===n),zo=sn('ZOZOTOWN'),ra=sn('楽天市場'),R=[],reg=x=>R.push(x)-1;
+const word=(x,l='写真と通販')=>`<button class="k d" data-r="${reg({t:x.t,n:x.n,s:x.s,u:x.u,i:[[x.t,x.q,x.qe]]})}">${l}</button>`;
+// 日替わりで並びを変える（新着が先頭）
+const day=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),nw=x=>x.d===D.updated&&D.updated!==D.launch,L0=D.photos,key=i=>(i*17+day*11)%L0.length;
+const pa=L0.map((x,i)=>[x,key(i)]).sort((a,b)=>nw(b[0])-nw(a[0])||a[1]-b[1]).map(v=>v[0]);const GE={FR:/パリ|フランス/,US:/ニューヨーク|ロサンゼルス|米国|アメリカ/,JP:/日本|東京|大阪|京都|福岡/,KR:/韓国|ソウル|釜山/,CN:/中国|上海|北京/,IT:/イタリア|ミラノ|ローマ/,GB:/イギリス|ロンドン/,DK:/デンマーク|コペンハーゲン|北欧/};
+const ph=pa.filter(x=>!x.z);pa.forEach(x=>{x.r=reg(x);x.g=Object.keys(GE).find(g=>GE[g].test(x.city||''))||''});
+// お気に入り：ログインなしで、このブラウザーに保存する
+const WL='欲しいものリスト',FK='mode-fav',MT={};let FV={lists:['欲しいものリスト','気になる','コーデの参考'],s:{},last:'欲しいものリスト'};
+let MY=[],RV=[],HQ=[],PF=[[],[]],SM=[];const LD=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch{return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};MY=LD('mode-my',[]).filter(sn);RV=LD('mode-rv',[]);HQ=LD('mode-hq',[]);SM=LD('mode-mx',[]);{const f=LD('mode-pf',0);if(f&&f.length===2)PF=f}
+const okF=o=>o&&Array.isArray(o.lists)&&o.lists.length&&o.s&&typeof o.s==='object';
+try{const o=JSON.parse(localStorage.getItem(FK));if(okF(o))FV=o;else for(const i of JSON.parse(localStorage.getItem('mode-want')||'[]')){const x=pa.find(x=>x.id===i);if(x)FV.s['p:'+i]={l:WL,t:x.t,i:x.i}}}catch{}
+if(FV.lists.includes('ほしい')&&!FV.lists.includes(WL)){FV.lists=FV.lists.map(l=>l==='ほしい'?WL:l);for(const v of Object.values(FV.s))if(v.l==='ほしい')v.l=WL;if(FV.last==='ほしい')FV.last=WL}
+const on=k=>Object.hasOwn(FV.s,k),HT='<svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z"/></svg>';
+const LB=['＋ 欲しいものリストに入れる：','入っています：'];
+const favB=(t,q,qe,p)=>{const k='i:'+q;MT[k]={t,q,qe:qe||'',p:p||''};return `<button class="k" data-w="${E(k)}" data-n="${E(t)}" aria-pressed="${on(k)}">${on(k)?LB[1]:LB[0]}${E(t)}</button>`};
+// 検索：ことばを区切り、服1点の名前だけと照らす（説明文は見ない）
+const SY={'レース':['レース','レースアップ|レースアップシューズ'],'レースアップ':['レースアップ|編み上げ'],'リング':['リング|指輪','イヤリング|ストリング|スプリング'],'指輪':['リング|指輪','イヤリング|ストリング|スプリング'],'ニット':['ニット|セーター|タートルネック|カーディガン','ニット帽|ニットキャップ'],'ニット帽':['ニット帽'],'ドレス':['ドレス|ワンピース','ヘッドドレス|ドレスシャツ'],'ワンピース':['ワンピース|ドレス','ヘッドドレス|ドレスシャツ'],'ワンピ':['ワンピース|ドレス','ヘッドドレス|ドレスシャツ'],'コート':['コート|トレンチ'],'アウター':['コート|トレンチ|ジャケット|ブルゾン|アウター'],'上着':['コート|トレンチ|ジャケット|ブルゾン|アウター'],'ジャケット':['ジャケット|ブルゾン'],'ブレザー':['ジャケット'],'パンツ':['パンツ|デニム$|ワイドデニム|ストレートデニム|黒デニム|ボトムス'],'ズボン':['パンツ|ワイドデニム|ストレートデニム'],'スラックス':['スラックス|テーパードパンツ|ワイドパンツ'],'デニム':['デニム'],'ジーンズ':['デニム','スカート|ミニ'],'ジーパン':['デニム','スカート|ミニ'],'スカート':['スカート|デニムミニ'],'シャツ':['シャツ','Tシャツ'],'tシャツ':['Tシャツ'],'トップス':['トップス|ブラウス|シャツ|ビスチェ|チューブ|タンク|ニット','ニット帽|スカート'],'ブラウス':['ブラウス'],'水玉':['水玉|ドット'],'ドット':['水玉|ドット'],'チェック':['チェック|千鳥|ウィンドウペン'],'花柄':['花柄|フラワー'],'ストライプ':['ストライプ|縞'],'ボーダー':['ボーダー|縞ニット'],'ヒョウ柄':['ヒョウ|レオパード'],'レオパード':['ヒョウ|レオパード'],'レザー':['レザー|ライダース|革'],'革':['レザー|ライダース|革'],'ファー':['ファー|ボア|ムートン'],'クツ':['ブーツ|スニーカー|パンプス|サンダル|シューズ|ローファー|革靴'],'フク':['.'],'靴':['ブーツ|スニーカー|パンプス|サンダル|シューズ|ローファー|革靴'],'シューズ':['ブーツ|スニーカー|パンプス|サンダル|シューズ|ローファー|革靴'],'ヒール':['パンプス|ヒール'],'ブーツ':['ブーツ'],'スニーカー':['スニーカー'],'パンプス':['パンプス'],'サンダル':['サンダル'],'バッグ':['バッグ|トート'],'鞄':['バッグ|トート'],'カバン':['バッグ|トート'],'アクセサリー':['ネックレス|イヤリング|ピアス|リング|指輪|バングル','ストリング|スプリング'],'ピアス':['ピアス|イヤリング'],'イヤリング':['ピアス|イヤリング'],'帽子':['帽|ハット|ベレー'],'マフラー':['マフラー|ストール|スカーフ'],'ベルト':['ベルト','ベルト付き'],'ワイド':['ワイド|フレアパンツ'],'ロング':['ロング|マキシ'],'ミニ':['ミニ'],'サテン':['サテン|光沢'],'シアー':['シアー|透け|オーガンジー|シフォン|メッシュ'],'スーツ':['スーツ|セットアップ'],'セットアップ':['スーツ|セットアップ']};
+const kana=t=>t.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ][ぁ-ゖー]*/g,m=>m.length>2||/^(ふく|くつ)$/.test(m)?[...m].map(c=>c==='ー'?c:String.fromCharCode(c.charCodeAt(0)+96)).join(''):m);
+D.colors.forEach(c=>{for(const w of (c.m+'|'+c.t).split('|'))SY[w]=[c.m]});for(const w of ['ツイード','プリーツ','フレア','タイト','トレンチ','ボア','ムートン','シャギー','タートルネック','カーディガン','フリンジ','シフォン','チュール','スパンコール','キルティング','ダウン','トート','ショルダー','オーバーサイズ','ハイウエスト','フリル','サングラス','スカーフ','ネックレス','ローファー','ベレー帽','カーゴ','ライダース','ノーカラー','テーラード'])SY[w]??=[w];
+const VO=Object.keys(SY).sort((a,b)=>b.length-a.length),NO=/^(レディース|女性|服|の|な|い|い服)$/;
+const toks=q=>kana(q).split(/[\s、,・]+/).filter(Boolean).flatMap(w=>{const r=[];let u=w;while(u){const v=VO.find(v=>u.startsWith(v));if(v){r.push(v);u=u.slice(v.length)}else if(/^[のないっぽ色柄]/.test(u)&&r.length)u=u.slice(1);else return r.length?[...r,u]:[w]}return r}).filter(t=>!NO.test(t)).map(t=>{const y=SY[t];return y?{w:t,m:new RegExp(y[0],'i'),x:y[1]&&new RegExp(y[1],'gi')}:{w:t,m:new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')}});
+const mt=(t,s)=>{s=kana(s);return t.m.test(t.x?s.replace(new RegExp(kana(t.x.source),'gi'),' '):s)};
+const ihit=(T,i)=>T.length>0&&T.every(t=>mt(t,i[0]+' '+i[1]));
+const lk=(s,q,e)=>s.cat?s.cat[(TY.find(t=>t.hit([q,q]))||{}).t]||'':s.tpl?link(s,q,e):'';
+const card=(x,z)=>{const [n,q]=x.i[0];return `<article class="c"><button class="im" data-r="${x.r}" aria-label="${E(x.t)}のアイテムを見る"><img src="img/${E(x.id)}.jpg" alt="${E(x.t)}" loading="${z<8?'eager':'lazy'}">${nw(x)?'<span>新着</span>':x.city?`<span>${E(x.city)}</span>`:''}</button><button class="hrt" data-w="p:${E(x.id)}" aria-pressed="${on('p:'+x.id)}" aria-label="お気に入りに保存"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z"/></svg></button><h3>${E(x.t)}</h3><div class="b"><a href="${U(link(zo,q))}" ${T}>ZOZO</a><a href="${U(link(ra,q))}" ${T}>楽天</a><button data-r="${x.r}">全${x.i.length}点</button></div><p class="nt">${E(x.n||'')}</p><ul class="wr">${x.i.map((i,j)=>`<li><button data-r="${x.r}" data-j="${x.id&&D.photos.find(p=>p.id===x.id)?D.photos.find(p=>p.id===x.id).i.findIndex(z=>z[1]===i[1]):j}">${E(i[0])}</button></li>`).join('')}</ul></article>`};
+const opt=(el,all,o)=>el.innerHTML=`<option value="">${all}</option>`+o.map(([v,t])=>`<option value="${E(v)}">${E(t)}</option>`).join('');
+opt($('fk'),'撮影した国',Object.entries(N));opt($('fa'),'年代',Object.entries(A).map(([v,t])=>[v,t+'向け']));opt($('fc'),'全種類',[...new Set([...D.photos,...D.trends].map(x=>x.c))].map(c=>[c,c]));
+const tw=D.trends.map(x=>({x,r:reg({t:x.t,n:x.n,s:x.s,u:x.u,i:[[x.t,x.q,x.qe]]})}));
+const step=()=>document.body.dataset.vw==='3'?30:12;let lim=step(),sl=8,hc=-1;const HC=D.colors.map(c=>new RegExp(c.m));
+function draw(){
+ const k=$('fk').value,a=$('fa').value,c=$('fc').value,q=$('q').value.trim(),TQ=toks(q),im=x=>!TQ.length||(x.i?x.i.some(i=>ihit(TQ,i)||TQ.every(t=>mt(t,i[0]+' '+i[1])||mt(t,x.city||'')))||TQ.every(t=>mt(t,x.city||'')):ihit(TQ,[x.t,x.q]));
+ const hit=(l,v)=>!v||l.includes(v)?0:l.length?9:1,sc=x=>hit(x.k,k)+hit(x.a,a),ok=x=>sc(x)<9&&(!c||x.c===c)&&im(x);
+ const P=ph.filter(x=>(!k||x.g===k)&&(hit(x.a,a)<9)&&(!c||x.c===c)&&im(x)&&(hc<0||x.i.some(i=>HC[hc].test(i[0]+' '+i[1])))).sort((p,s)=>hit(p.a,a)-hit(s.a,a));
+ const ar=k?D.snaps.filter(x=>x.k===k):[];$('cs').hidden=!k;$('cs').innerHTML=k?`<h3>${E(N[k])}の最新の写真記事</h3><div class="r" style="margin-top:8px">${ar.map(x=>`<a class="k" ${T} href="${U(x.u)}">${E(x.t)}（${E(x.s)}）</a>`).join('')}</div>`:'';
+ $('cnt').textContent=k?(P.length?`${N[k]}で撮られた写真 ${P.length}枚`:`${N[k]}で撮られた写真は、まだこのサイトにありません。`):P.length?`${P.length}枚。写真を押すと、着ているものごとに買える店が出ます。`:'あてはまる写真がありません。下のことばからもさがせます。';
+ $('qc').innerHTML=D.colors.map((c,j)=>`<button data-qc="${j}" aria-pressed="${j===hc}"><i style="background:${H(c.h)}"></i>${E(c.t)}</button>`).join('');$('clr').hidden=!(k||a||c||q||hc>=0);
+ $('grid').innerHTML=P.slice(0,lim).map((x,z)=>{const j=TQ.length?x.i.findIndex(i=>ihit(TQ,i)):-1;return card(j>0?{...x,i:[x.i[j],...x.i.filter((_,h)=>h!==j)],r:x.r}:x,z)}).join('');$('more').hidden=P.length<=lim;
+ $('words').innerHTML=tw.filter(o=>ok(o.x)).map(o=>`<button class="k" data-r="${o.r}">${E(o.x.t)}</button>`).join('')||'<p class="sub">あてはまることばがありません。</p>';
+}
+for(const i of['fk','fa','fc'])$(i).onchange=()=>{lim=step();draw()};$('q').oninput=()=>{lim=step();draw()};$('clr').onclick=()=>{for(const i of['fk','fa','fc','q'])$(i).value='';hc=-1;lim=step();draw()};$('qt').onclick=()=>{const o=$('adv').hidden;$('adv').hidden=!o;$('qt').setAttribute('aria-expanded',o)};
+$('more').onclick=()=>{lim+=step();draw()};draw();
+const cs=[...new Set(D.photos.map(x=>x.city).filter(Boolean))];let city='';
+const street=()=>{$('cities').innerHTML=['',...cs].map(c=>`<button class="k" data-c="${E(c)}" aria-pressed="${c===city}">${E(c||'すべて')}</button>`).join('');const P=ph.filter(x=>x.city&&(!city||x.city===city));$('sgrid').innerHTML=P.slice(0,sl).map(card).join('');$('smore').hidden=P.length<=sl};$('smore').onclick=()=>{sl+=12;street()};
+$('cities').onclick=e=>{const b=e.target.closest('button');if(b){city=b.dataset.c;sl=8;street()}};street();
+let fl='';
+const wants=()=>{const K=Object.keys(FV.s).reverse(),n=K.length;document.querySelectorAll('[data-n][href]').forEach(a=>a.dataset.n=n);
+ if(fl&&!FV.lists.includes(fl))fl='';
+ $('wmsg').textContent=n?'ログインはいりません。ハートを押すと仕分けを変えられます。':'写真のハートや、アイテムの「欲しいものリストに入れる」を押すと、ここに集まります。ログインはいりません。';
+ $('wl').innerHTML=['',...FV.lists].map(l=>`<button class="k" data-fl="${E(l)}" aria-pressed="${l===fl}">${E(l||'すべて')} ${l?K.filter(k=>FV.s[k].l===l).length:n}</button>`).join('');
+ $('wed').innerHTML=`<button class="k" data-ed="new">＋ リストを作る</button>`+(fl?`<button class="k" data-ed="ren">「${E(fl)}」の名前を変える</button>${FV.lists.length>1?`<button class="k" data-ed="del">このリストをなくす</button>`:''}`:'');
+ $('wgrid').innerHTML=K.filter(k=>!fl||FV.s[k].l===fl).map(k=>{const v=FV.s[k],x=pa.find(x=>x.id===(k.startsWith('p:')?k.slice(2):v.p));
+  if(k.startsWith('p:')&&x)return card(x,9).replace('</h3>',`</h3><p class="sub" style="margin:-4px 0 6px">${E(v.l)}</p>`);
+  const it=v.i||[[v.t,v.q,v.qe]],rr=reg({t:v.t,n:'保存したアイテム。',i:it});
+  return `<article class="c"><button class="im" data-r="${rr}" aria-label="${E(v.t)}をさがす">${x?`<img src="img/${E(x.id)}.jpg" alt="" loading="lazy">`:`<div class="no">${E(v.t)}</div>`}<span>アイテム</span></button><button class="hrt" data-w="${E(k)}" aria-pressed="true" aria-label="仕分けを変える">${HT}</button><h3>${E(v.t)}</h3><p class="sub" style="margin:-4px 0 6px">${E(v.l)}</p><div class="b"><a href="${U(link(zo,it[0][1]))}" ${T}>ZOZO</a><a href="${U(link(ra,it[0][1]))}" ${T}>楽天</a><button data-r="${rr}">全店</button></div></article>`}).join('')};
+// お気に入りをURLの文字にする（端末の保存が消えても、このURLから戻せる）
+const B32='0123456789abcdefghijklmnopqrstuv',e32=u=>{let o='',b=0,n=0;for(const x of u){b=b<<8|x;n+=8;while(n>=5){n-=5;o+=B32[b>>n&31]}b&=(1<<n)-1}return n?o+B32[b<<5-n&31]:o},d32=t=>{const o=[];let b=0,n=0;for(const c of t){const v=B32.indexOf(c);if(v<0)throw 0;b=b<<5|v;n+=5;if(n>=8){n-=8;o.push(b>>n&255)}b&=(1<<n)-1}return new Uint8Array(o)};
+const zip=async(u,C)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer());
+const EX=()=>[FV.lists,Object.entries(FV.s).map(([k,v])=>{const l=FV.lists.indexOf(v.l);return k.startsWith('p:')?[l,k.slice(2)]:[l,v.t,v.q,v.p||'']}),MY,PF,SM];
+const pack=async()=>e32(await zip(new TextEncoder().encode(JSON.stringify(EX())),CompressionStream));
+const unpack=async t=>IM(JSON.parse(new TextDecoder().decode(await zip(d32(t),DecompressionStream))));
+const IM=([L,V,Y=[],F,X])=>{if(!PF[0].length&&Array.isArray(F)&&F.length===2)PF=F;if(!SM.length&&Array.isArray(X))SM=X;if(!MY.length&&Array.isArray(Y))MY=Y.filter(t=>typeof t==='string'&&sn(t));for(const n of L)if(typeof n==='string'&&!FV.lists.includes(n))FV.lists.push(n.slice(0,20));
+ for(const v of V){const l=FV.lists.includes(L[v[0]])?L[v[0]]:FV.lists[0];if(v.length===2){const k='p:'+v[1],x=pa.find(x=>x.id===v[1]);if(x&&!on(k))FV.s[k]={l,t:x.t,i:x.i}}else{const k='i:'+v[2];if(!on(k))FV.s[k]={l,t:String(v[1]),q:String(v[2]),qe:'',p:String(v[3]||'')}}}};
+const VW=()=>location.hash.slice(1).split('-my-')[0].replace(/^my-.*/,'want')||'items';
+// 自前の置き場所で開いたときだけ、お気に入りをサーバーに保存する（claude.aiの中では動かない）
+const SRV=/\.github\.io$/.test(location.hostname)||/[?&]srv=1/.test(location.search),API='https://uskrirzsonbbzkvaqurb.supabase.co/rest/v1/rpc/',KEY='sb_publishable_DEc1maFeIh3q2-ZlZSFzWg_VNGwdTVw';
+const rpc=(f,b)=>fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>t?JSON.parse(t):null);
+let ME='',rdy=!SRV,lastS='',tm;if(SRV){ME=(location.search.match(/[?&]me=([0-9a-z]{24,64})/)||[])[1]||'';try{ME=ME||localStorage.getItem('mode-me')||''}catch{}if(!/^[0-9a-z]{24,64}$/.test(ME))ME=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>(b%36).toString(36)).join('');try{localStorage.setItem('mode-me',ME)}catch{}history.replaceState(null,'',location.pathname+'?me='+ME+(/srv=1/.test(location.search)?'&srv=1':'')+location.hash)}
+const push=()=>{if(!SRV||!rdy)return;clearTimeout(tm);tm=setTimeout(()=>{const v=JSON.stringify(EX());if(v===lastS)return;rpc('hayalist_save',{p_code:ME,p_data:{v:JSON.parse(v)}}).then(()=>{lastS=v;$('sst').textContent='保存しました'}).catch(()=>{$('sst').textContent='保存できませんでした。電波のよい所で開き直してください。'})},400)};
+let code='';const relink=async()=>{try{code=!SRV&&(Object.keys(FV.s).length||MY.length||SM.length||PF[0].length)?await pack():''}catch{code=''}const f=code?'-my-'+code:'';
+ document.querySelectorAll('nav a,#bar a,#mn a').forEach(a=>{const v=a.dataset.v??=a.getAttribute('href').slice(1);a.setAttribute('href','#'+v+f)});
+ $('mine').hidden=!code&&!SRV;$('mu').value=SRV?location.origin+location.pathname+'?me='+ME:'https://claude.ai/artifact/HyNhYvAjFvCCKeG4X5wDpz#want'+f;push();
+ const h='#'+VW()+f;if(code||/-my-/.test(location.hash)){if(location.hash!==h)location.replace(h)}};
+const keep=()=>{let ok=1;relink();try{localStorage.setItem(FK,JSON.stringify(FV))}catch{ok=0}
+ document.querySelectorAll('[data-w]').forEach(h=>{const o=on(h.dataset.w);h.setAttribute('aria-pressed',o);if(h.dataset.n)h.textContent=(o?LB[1]:LB[0])+h.dataset.n});wants();return ok};
+let sk='',mode='';
+const svShow=m=>{mode=m;const f=(ph,v,b)=>`<div class="nl"><input id="nli" maxlength="20" placeholder="${ph}" value="${E(v)}" aria-label="リストの名前" autocomplete="off"><button class="k d" data-sv="${b}">決定</button></div><p class="sub" id="nlm" aria-live="polite"></p>`,close='<button class="k" data-sv="close">閉じる</button>';
+ $('sv').innerHTML=m==='pick'?`<h2 id="svt">保存しました。どのリストに入れる？</h2><div class="r">${FV.lists.map(l=>`<button class="k" data-pick="${E(l)}" aria-pressed="${FV.s[sk].l===l}">${E(l)}</button>`).join('')}</div>${f('新しいリスト（例：春の旅行）','','add')}<div class="r" style="margin-top:14px"><button class="k" data-sv="off">外す</button>${close}</div><p class="sub" style="margin-top:16px">${SRV?'自動で保存されています。別の端末でも、自分専用のURLで開けば同じ内容が出ます。':'次に開いたときも残すために、自分専用リンクをコピーして、次からはそのリンクで開いてください。'}</p><button class="k d" data-sv="copy" style="margin-top:8px;width:100%">自分専用リンクをコピー</button><p class="sub" id="cm" aria-live="polite"></p>`
+ :m==='new'?`<h2 id="svt">新しいリスト</h2>${f('例：春の旅行、仕事用','','add')}<div style="margin-top:12px">${close}</div>`
+ :m==='ren'?`<h2 id="svt">リストの名前を変える</h2>${f('名前',fl,'ren')}<div style="margin-top:12px">${close}</div>`
+ :`<h2 id="svt">「${E(fl)}」をなくしますか？</h2><p class="sub">中の服は消えず、「${E(FV.lists.find(l=>l!==fl))}」に移ります。</p><div class="r" style="margin-top:12px"><button class="k d" data-sv="del">リストをなくす</button>${close}</div>`;
+ if(!$('sv').open)$('sv').showModal()};
+const save=k=>{if(!on(k)){const l=k.startsWith('i:')?(FV.lists.includes(WL)||FV.lists.unshift(WL),WL):FV.lists.includes(FV.last)?FV.last:FV.lists[0],x=k.startsWith('p:')&&pa.find(x=>x.id===k.slice(2));FV.s[k]=x?{l,t:x.t,i:x.i}:{l,...MT[k]};}
+ const ok=keep();sk=k;svShow('pick');if(!ok)$('svt').textContent='この画面を閉じると消えます（ブラウザーが保存を許可していません）'};
+$('sv').onclick=e=>{const t=e.target,p=t.closest('[data-pick]'),a=t.dataset.sv;if(t===$('sv')||a==='close')return $('sv').close();
+ if(p){FV.s[sk].l=FV.last=p.dataset.pick;keep();return $('sv').close()}
+ if(a==='copy'){const ng=()=>{$('cm').textContent='コピーできませんでした。「お気に入り」の画面からコピーしてください。'};relink().then(()=>navigator.clipboard.writeText($('mu').value)).then(()=>{$('cm').textContent='コピーしました。LINEのKeepメモやメモ帳に貼ってください。'}).catch(ng);return}
+ if(a==='off'){delete FV.s[sk];keep();return $('sv').close()}
+ if(a==='del'){const to=FV.lists.find(l=>l!==fl);for(const v of Object.values(FV.s))if(v.l===fl)v.l=to;FV.lists=FV.lists.filter(l=>l!==fl);fl='';keep();return $('sv').close()}
+ if(a==='add'||a==='ren'){const n=$('nli').value.trim();if(!n)return $('nlm').textContent='名前を入れてください。';if(FV.lists.includes(n)&&n!==fl)return $('nlm').textContent='同じ名前のリストがあります。';
+  if(a==='ren'){for(const v of Object.values(FV.s))if(v.l===fl)v.l=n;FV.lists=FV.lists.map(l=>l===fl?n:l);fl=n}else{FV.lists.push(n);if(mode==='pick')FV.s[sk].l=FV.last=n;else fl=n}
+  keep();$('sv').close()}};
+$('sv').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='nli'){e.preventDefault();$('sv').querySelector('[data-sv=add],[data-sv=ren]').click()}};
+$('bc').onclick=()=>{$('bk').value=JSON.stringify(FV);$('bk').select();navigator.clipboard?.writeText($('bk').value).then(()=>$('bm').textContent='コピーしました。',()=>$('bm').textContent='上の文字を長押しでコピーしてください。')};
+$('bi').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!okF(o))throw 0;for(const [k,v] of Object.entries(o.s))if(/^[pi]:/.test(k)&&v&&v.t)FV.s[k]={...v,l:String(v.l)};FV.lists=[...new Set([...FV.lists,...o.lists.map(String)])];keep();$('bm').textContent='読み込みました。'}catch{$('bm').textContent='読み込めませんでした。コピーした文字を全部貼り付けてください。'}};
+wants();
+{const m=location.hash.match(/my-([0-9a-v]+)$/);(m?unpack(m[1]).catch(()=>{$('wmsg').textContent='リンクの一部が欠けています。もう一度、全部コピーして開いてください。'}):Promise.resolve()).then(()=>m?keep():relink())}
+if(SRV){$('sst').textContent='お気に入りを読み込んでいます';rpc('hayalist_load',{p_code:ME}).then(r=>{if(r&&r.data&&Array.isArray(r.data.v)){const v=r.data.v;FV={lists:v[0].map(String),s:{},last:String(v[0][0])};MY=[];PF=[[],[]];SM=[];IM(v);lastS=JSON.stringify(v)}rdy=true;$('sst').textContent='自動で保存されます';keep();reall()}).catch(e=>{console.error('load',e);$('sst').textContent='お気に入りを読み込めませんでした。開き直してください。'})}
+if(SRV){$('mine').querySelector('h3').textContent='自分専用のURL';$('mine').querySelector('p').textContent='お気に入りはサーバーに保存されています。このURLで開けば、別のスマホでも、プライベートブラウザでも同じお気に入りが出ます。人に見せないでください。'}
+$('mc').onclick=()=>{$('mu').select();const ok=()=>$('mm').textContent='コピーしました。メモや、自分のLINE（Keepメモ）に貼っておいてください。',ng=()=>$('mm').textContent='上のURLを長押しして、全部コピーしてください。';navigator.clipboard?navigator.clipboard.writeText($('mu').value).then(ok,ng):ng()};
+// アイテム：色、丈、素材を選ぶと、候補写真と店の検索がその条件になる
+const CH='78 76 77 80 96 73 94 79 72 69 95 71 84 93 86 85 97 90 81 82 89 87 18 13 17 50 47 46 48 20 25 31 23 58 33 27 28 45 55 60 03 04 52 14 07 01 36 29 40 70 74 75 59 68 53 37 43'.split(' '),rk=x=>{const j=CH.indexOf(x.id.slice(1));return nw(x)?-1:j<0?99:j};const zc=t=>/スカート|パンツ|デニム/.test(t)?'zl':/ニット|トップス|ジャケット|ファー/.test(t)?'zu':'';
+const tile=(x,t)=>{const k='i:'+x.i[0][1];MT[k]={t:x.i[0][0],q:x.i[0][1],qe:x.i[0][2]||'',p:x.id};return `<article class="c"><button class="im z ${/^p(69|7[0-9]|8[0-9]|9[0-9])$/.test(x.id)?'':zc(t)}" data-r="${x.r}" aria-label="${E(x.t)}"><img src="img/${E(x.id)}.jpg" alt="${E(x.t)}" loading="lazy"></button><button class="hrt" data-w="${E(k)}" aria-pressed="${on(k)}" aria-label="お気に入りに保存">${HT}</button><h3>${E(x.i[0][1])}</h3></article>`};
+const su=(s,q,sq,e)=>cap(lk(s,s.s?sq:q,e),{pp:{'楽天市場':'max=','Yahoo!ショッピング':'pt=','Amazon':'high-price='}[s.t]});
+const sli=(s,u)=>`<li><a ${T} href="${U(u)}">${E(s.t)}</a><button class="st" data-st="${E(s.t)}" aria-pressed="${MY.includes(s.t)}" aria-label="${E(s.t)}をいつもの店にする">${MY.includes(s.t)?'★':'☆'}</button></li>`;
+const shopl=(q,sq,e)=>{const g=(t,l)=>{const L=l.map(s=>[s,su(s,q,sq,e)]).filter(v=>v[1]);return L.length?`<h4>${E(t)}</h4><ul class="sl">${L.map(v=>sli(...v)).join('')}</ul>`:''};
+ return `<div class="shl" data-a="${E(JSON.stringify([q,sq,e||'']))}">${MY.length?g('いつもの店',MY.map(sn).filter(Boolean)):'<p class="sub">☆を押した店は、いつも一番上に出ます。</p>'}${D.shops.map(x=>g(x.g,x.l.filter(s=>!MY.includes(s.t)))).join('')}</div>`};
+let BG='';try{BG=localStorage.getItem('mode-bg')||''}catch{}const bgc=()=>`<div class="bgc"><div class="lb">予算（楽天、Yahoo!、Amazonに反映）</div><div class="ch" role="group" aria-label="予算">${['3000','5000','10000','20000','50000'].map(v=>`<button class="k" data-sp="${v}" aria-pressed="${BG===v}">${(+v).toLocaleString()}円まで</button>`).join('')}</div></div>`;
+const cap=(u,s)=>!u||!BG||!s.pp?u:u+(u.includes('?')?'&':'?')+s.pp+BG;
+const CO=D.colors.map(c=>({...c,r:new RegExp(c.m)})),TY=D.types.map(t=>{const m=new RegExp(t.m),x=t.x?new RegExp(t.x):null;return {...t,hit:i=>m.test(i[0]+' '+i[1])&&!(x&&x.test(i[0]+' '+i[1]))}});
+TY.forEach(t=>{t.p=ph.flatMap(x=>x.i.filter(t.hit).map(i=>({x,i}))).sort((a,b)=>rk(a.x)-rk(b.x))});
+let ty=null,sel={};
+$('types').innerHTML=TY.map((t,j)=>`<button data-ty="${j}"><span><img src="img/${E(t.img)}.jpg" alt="" loading="lazy"></span>${E(t.t)}</button>`).join('');
+$('quick').innerHTML=TY.map((t,j)=>`<button data-ty="${j}"><img src="img/${E(t.img)}.jpg" alt="">${E(t.t.replace(/・.*/,''))}</button>`).join('');
+const item=()=>{const t=TY[ty];$('ti').hidden=!!t;$('one').hidden=!t;if(!t)return;
+ const c=CO[sel.c],q=[c&&c.t,sel.l,sel.f,t.q].filter(Boolean).join(' '),L=t.p.filter(o=>!c||c.r.test(o.i[0]+' '+o.i[1])).filter(o=>!sel.f||ihit(toks(sel.f),o.i)),M=L.length?L:t.p.filter(o=>!c||c.r.test(o.i[0]+' '+o.i[1])),Z=M.length?M:t.p;
+ $('ot').textContent=t.t;
+ $('ocl').innerHTML=CO.map((c,j)=>`<button data-sc="${j}" aria-pressed="${sel.c===j}"><i style="background:${H(c.h)}"></i>${E(c.t)}</button>`).join('');
+ for(const [el,a,k] of[['ol',t.L,'l'],['of',t.F,'f']])$(el).innerHTML=a.map(v=>`<button class="k" data-s${k}="${E(v)}" aria-pressed="${sel[k]===v}">${E(v)}</button>`).join('');
+ $('oq').textContent=`「${q}」${BG?`${(+BG).toLocaleString()}円まで`:''}を店でさがす`;$('ll').hidden=!t.L.length;$('oclr').hidden=!Object.values(sel).some(v=>v!==undefined);
+ $('op').innerHTML=bgc();
+ const e=[c&&c.e,t.qe].filter(Boolean).join(' '),sq=[c&&c.t,sel.f,t.q].filter(Boolean).join(' ');$('osh').innerHTML=shopl(q,sq,e)+`<div style="margin-top:14px">${favB(q,q,e,(Z[0]||{x:{}}).x.id)}</div>`;
+ $('oc').textContent=L.length?`${L.length}点。気に入ったものを押すと、買える店が出ます。`:'ぴったりの写真はまだありません。近いものを出しています。';
+ $('og').innerHTML=Z.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:o.r??=reg({...o.x,s0:o.x.i.indexOf(o.i)})},t.t)).join('');};
+item();
+$('pgrid').innerHTML=ph.filter(x=>x.pro).sort((a,b)=>rk(a)-rk(b)).map(card).join('');
+
+$('hot').innerHTML=D.hot.map(x=>`<article><b class="n">${+x.r}位</b><span class="sub">${E(x.b)}</span><h3>${E(x.t)}</h3><p>${E(x.n)}</p>${src(x)}<br><span class="r">${word(x,'似た品をさがす')}</span></article>`).join('');
+$('tips').innerHTML=D.tips.map(x=>`<article><h3>${E(x.t)}</h3><p>${E(x.n)}</p>${src(x)}<br>${word(x)}</article>`).join('');
+$('young').innerHTML=D.young.map(x=>`<article><span class="sub">${E(x.c)}</span><h3>${E(x.t)}</h3><p>${E(x.n)}</p>${src(x)}</article>`).join('');
+$('snaps').innerHTML=D.snaps.map(x=>`<article><span class="sub">${E(x.city)}</span><h3>${E(x.t)}</h3><p>${E(x.n)}</p><div class="r" style="margin-top:8px"><a class="k d" href="${U(x.u)}" ${T}>スナップ写真を見る</a>${x.i.map(i=>`<button class="k" data-r="${reg({t:i[0],n:'「'+x.t+'」のアイテム。',s:x.s,u:x.u,i:[i]})}">${E(i[0])}</button>`).join('')}</div></article>`).join('');
+$('nx').innerHTML=D.next.map(x=>`<article><b class="n">${E(x.v)}</b><span class="sub">${E(x.vl)}</span><h3>${E(x.t)}</h3><p>${E(x.n)}</p>${src(x)}<br>${word(x)}</article>`).join('');
+$('picks').innerHTML=D.picks.map(x=>`<article><h3>${E(x.t)}</h3><p>${E(x.n)}</p>${src(x)}<br>${word(x)}</article>`).join('');
+$('arc').innerHTML=D.archive.length?D.archive.map(x=>`<p><b>${E(x.d)}</b>　${x.t.map(E).join(' ／ ')}</p>`).join(''):'明日の更新から、ここに前日までの分がたまっていきます。';
+$('ages').innerHTML=D.ages.map(x=>`<article><b class="n">${E(x.t)}</b><h3>${E(x.h)}</h3><p>${E(x.n)}</p><p><b>${E(x.tip)}</b></p>${src(x)}<br><button class="k d" data-a="${E(x.id)}">この年代の写真</button></article>`).join('');
+$('nations').innerHTML=D.countries.map(x=>`<article><b class="n">${E(x.t)}</b><h3>${E(x.h)}</h3><p>${E(x.n)}</p>${src(x)}<br><button class="k d" data-k="${E(x.id)}">この国の写真</button></article>`).join('');
+$('bars').innerHTML=D.runwayColors.map(x=>`<i style="flex-grow:${+x.v};background:${H(x.c)}"></i>`).join('');
+$('barl').innerHTML=D.runwayColors.map(x=>`<span><i style="background:${H(x.c)}"></i>${E(x.t)} <b>${+x.v}%</b></span>`).join('');
+$('pals').innerHTML=D.palettes.map(x=>`<h3>${E(x.t)}</h3><p class="sub">${E(x.n)} ${src(x)}</p><div class="sw">${x.c.map(c=>`<button data-r="${reg({t:c[0],n:x.t,s:x.s,u:x.u,i:[[c[0],c[2]||c[0]]]})}" style="background:${H(c[1])};color:${dark(c[1])?'#fff':'#1b1a1a'}">${E(c[0])}</button>`).join('')}</div>`).join('');
+$('fabs').innerHTML=D.fabrics.map(x=>`<article><h3>${E(x.t)}${x.v?`　${+x.v}%`:''}</h3><p>${E(x.n)}</p>${src(x)}<br>${word(x)}</article>`).join('');
+const mx=Math.max(...D.shapes.concat(D.falling).flatMap(x=>[x.from||0,x.to||0])),bar=x=>x.to==null?'':`<div class="bar">${[['2026',x.from,''],['2027',x.to,'o']].map(r=>`<b>${r[0]}</b><span><i class="${r[2]}" style="width:${+r[1]/mx*78}%"></i>${+r[1]}%</span>`).join('')}</div>`;
+$('shapes').innerHTML=D.shapes.map(x=>`<article><h3>${E(x.t)}</h3>${bar(x)}<p>${E(x.n)}</p>${src(x)}<br>${word(x)}</article>`).join('');
+$('falls').innerHTML=D.falling.map(x=>`<article><h3>${E(x.t)}</h3>${bar(x)}</article>`).join('');
+$('shw').innerHTML=D.shows.map(x=>`<article><b class="n">${E(x.t)}</b><p>${E(x.n)}</p>${x.b?`<p><b>${E(x.b)}</b></p>`:''}${src(x)}</article>`).join('');
+$('shopl').innerHTML=D.shops.map(g=>`<h4>${E(g.g)}</h4><div class="r">${g.l.map(s=>`<a class="k" href="${U(s.h)}" ${T}>${E(s.t)}</a>`).join('')}</div>`).join('');
+$('mags').innerHTML=D.mags.map(x=>`<article><h3><a href="${U(x.u)}" ${T}>${E(x.t)}</a></h3><span class="sub">${E(N[x.k])}・${x.a.length?x.a.map(i=>E(A[i])).join('、'):'幅広い年代'}${x.l?'<br>'+E(x.l):''}</span></article>`).join('');
+
+const LK=new Map(),tg=(x)=>{if(LK.has(x.id))return LK.get(x.id);const o=new Set();x.i.slice(0,3).forEach(i=>{const w=i[0]+' '+i[1];CO.forEach(c=>c.r.test(w)&&o.add(c.t));TY.forEach(t=>t.hit(i)&&o.add(t.t))});if(x.pro)o.add('個性的な形');LK.set(x.id,o);return o};
+const wt=()=>{const w={},add=(l,s)=>l.forEach(id=>{const x=pa.find(x=>x.id===id);if(x)for(const t of tg(x))w[t]=(w[t]||0)+s});add(PF[0],1);add(PF[1],-.7);return w};
+const pfs=()=>{const w=wt();return x=>[...tg(x)].reduce((s,t)=>s+(w[t]||0),0)};
+const homeG=()=>{const on=PF[0].length>0,sc=on&&pfs(),L=[...ph].sort((a,b)=>on?sc(b)-sc(a)||rk(a)-rk(b):rk(a)-rk(b));$('hgt').textContent=on?'あなたの好みに近いもの':'いま流行のアイテム';$('hg').innerHTML=L.slice(0,12).map(x=>tile({...x,t:x.i[0][0]},'')).join('')};
+{const C=ph.filter(x=>rk(x)<30||nw(x)),x=C[day%C.length],o=x.i[0];$('td').innerHTML=`<button class="td" data-r="${x.r}"><img src="img/${E(x.id)}.jpg" alt=""><div><span class="sub">今日の一着</span><b>${E(o[1])}</b><u>買える店を見る</u></div></button>`}
+$('ft').innerHTML=(D.fits||[]).map((f,j)=>`<button class="k" data-ft="${j}">${E(f.t)}</button>`).join('');
+const fitv=j=>{const f=D.fits[j],m=new RegExp(f.m),L=ph.flatMap(x=>x.i.filter(i=>m.test(i[1])).slice(0,1).map(i=>({x,i}))).sort((a,b)=>rk(a.x)-rk(b.x)).slice(0,24);$('hm').hidden=true;$('hr').hidden=false;$('hr').innerHTML=`<button class="k" id="fbk">← アイテム一覧</button><h2 style="margin:14px 0 6px">${E(f.t)}</h2><p style="margin-bottom:14px">${E(f.n)}</p><div class="g">${L.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:reg({...o.x,s0:o.x.i.indexOf(o.i)})},(TY.find(t=>t.hit(o.i))||{t:''}).t)).join('')}</div><h3 class="sec">「${E(f.q)}」を買える店</h3>${shopl(f.q,f.q,f.qe)}`;$('fbk').onclick=()=>{find('');scrollTo(0,0)};scrollTo(0,0)};
+// 好み診断
+const QI=['78','69','93','77','05','86','59','76','47','81','96','28'].map(n=>ph.find(x=>x.id==='p'+n)).filter(Boolean);let qn=0,qa=[[],[]];
+const quiz=()=>{const x=QI[qn];if(x){$('qz').innerHTML=`<h2>好き？　${qn+1} / ${QI.length}</h2><div class="p"><img src="img/${E(x.id)}.jpg" alt="${E(x.t)}"></div><div class="r"><button class="k" data-qa="1">ちがう</button><button class="k d" data-qa="0">好き</button></div>`;return}
+ const w=Object.entries(wt()).filter(v=>v[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(v=>v[0]),sc=pfs(),L=[...ph].filter(x=>!QI.includes(x)).sort((a,b)=>sc(b)-sc(a)||rk(a)-rk(b)).slice(0,12);
+ $('qz').innerHTML=PF[0].length?`<h2>あなたの好みは「${w.map(E).join('・')}」</h2><p class="sub" style="margin:6px 0 14px">好みに近いものから並べました。トップの一覧にも反映されます。</p><div class="g">${L.map(x=>tile({...x,t:x.i[0][0]},'')).join('')}</div><button class="k" data-qa="r" style="margin-top:18px">もう一度やる</button>`:`<h2>好きなものがありませんでした</h2><button class="k d" data-qa="r" style="margin-top:12px">もう一度やる</button>`};
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!b)return;const a=b.dataset.qa;if(a==='r'){qn=0;qa=[[],[]]}else{qa[a].push(QI[qn].id);qn++;if(qn===QI.length){PF=qa;SV('mode-pf',PF);homeG();relink()}}quiz();scrollTo(0,0)});if(PF[0].length)qn=QI.length;quiz();
+// 着回し
+const solo=o=>o.x.i.length<3?0:1,MS=[['上着',['コート','ジャケット','ファー・ボア']],['トップス',['ニット','トップス・シャツ']],['ボトムス',['ワイドパンツ','ロングスカート','デニム','ミニスカート']],['靴',['靴']],['バッグ',['バッグ']]].map(([n,l])=>{const sn=new Set(),P=TY.filter(t=>l.includes(t.t)).flatMap(t=>t.p.map(o=>({...o,z:t.t}))).filter(o=>{const k=o.x.id+o.i[1];return !sn.has(k)&&sn.add(k)});return {n,P:n==='靴'||n==='バッグ'?[...P].sort((a,b)=>solo(a)-solo(b)):P}});
+let mxi=MS.map((m,j)=>(day*(j+2))%Math.min(m.P.length,8));
+const mc=o=>/^p(69|7[0-9]|8[0-9]|9[0-3])$/.test(o.x.id)?'':zc(o.z),mixd=()=>{$('mg').innerHTML=MS.map((m,j)=>{const o=m.P[mxi[j]];return `<div class="sl2"><div class="p z ${mc(o)}"><button data-r="${reg({...o.x,s0:o.x.i.indexOf(o.i)})}" aria-label="${E(o.i[1])}を買える店"><img src="img/${E(o.x.id)}.jpg" alt=""></button><span>${m.n}</span></div><div class="n"><button data-mv="${j},-1" aria-label="前の${m.n}">‹</button><b>${E(o.i[1])}</b><button data-mv="${j},1" aria-label="次の${m.n}">›</button></div></div>`}).join('');
+ $('mxl').innerHTML=SM.length?`<h2 class="sec">保存した着回し</h2>${SM.map((c,k)=>`<div class="mxs">${c.map(([p])=>`<img src="img/${E(p)}.jpg" alt="" loading="lazy">`).join('')}</div><div class="r" style="margin-bottom:18px"><button class="k" data-mu="${k}">呼び出す</button><button class="k" data-md="${k}">消す</button></div>`).join('')}`:''};
+$('v-mix').addEventListener('click',e=>{const t=e.target,v=t.closest('[data-mv]'),u=t.closest('[data-mu]'),d=t.closest('[data-md]');$('mxm').textContent='';if(v){const [j,s]=v.dataset.mv.split(',').map(Number),n=MS[j].P.length;mxi[j]=(mxi[j]+s+n)%n;mixd();$('mg').querySelector(`[data-mv="${j},${s}"]`).focus({preventScroll:true})}
+ else if(t.id==='mr'){mxi=MS.map(m=>Math.floor(Math.random()*m.P.length));mixd()}
+ else if(t.id==='ms'){SM=[mxi.map((k,j)=>{const o=MS[j].P[k];return [o.x.id,o.i[1]]}),...SM].slice(0,20);SV('mode-mx',SM);relink();mixd();$('mxm').textContent='保存しました。下に並びます。'}
+ else if(u){SM[u.dataset.mu].forEach(([p,q],j)=>{const k=MS[j]?MS[j].P.findIndex(o=>o.x.id===p&&o.i[1]===q):-1;if(k>=0)mxi[j]=k});mixd();scrollTo(0,0)}
+ else if(d){SM=SM.filter((_,k)=>k!==+d.dataset.md);SV('mode-mx',SM);relink();mixd()}});mixd();
+const reall=()=>{homeG();mixd();reshl();if(PF[0].length){qn=QI.length;quiz()}};
+const bu=sn('BUYMA');
+$('mz').innerHTML=D.maisons.map(x=>`<article><b>${E(x.e)}</b><span class="sub">${E(x.t)}</span><p>${E(x.n)}</p><div class="r"><a class="k d" ${T} href="${U(x.u)}">ルックの写真を見る</a><a class="k" ${T} href="${U(link(bu,x.t+' レディース'))}">BUYMAで買う</a></div></article>`).join('');
+$('hz').innerHTML=D.maisons.map(x=>`<a ${T} href="${U(x.u)}">${E(x.e)}</a>`).join('');
+homeG();
+const find=q=>{const TQ=toks(q);$('hm').hidden=!!q;$('hr').hidden=!q;if(!q)return;
+ const L=ph.flatMap(x=>x.i.filter(i=>ihit(TQ,i)).map(i=>({x,i}))).sort((a,b)=>rk(a.x)-rk(b.x)),G=ph.filter(x=>TQ.length&&TQ.every(t=>mt(t,x.city||''))),W=tw.filter(o=>ihit(TQ,[o.x.t,o.x.q])),M=D.maisons.filter(x=>kana(x.t+x.e).includes(kana(q))),B=SA.filter(s=>kana(s.t).includes(kana(q))),ty0=i=>(TY.find(t=>t.hit(i))||{t:''}).t;
+ $('hr').innerHTML=`<h2 style="margin-bottom:10px">「${E(q)}」${L.length?`　${L.length}点`:''}</h2>`
+ +M.map(x=>`<a class="k d" ${T} href="${U(x.u)}" style="margin-bottom:10px">${E(x.e)}の最新コレクション</a>`).join('')+B.map(s=>`<a class="k d" ${T} href="${U(s.h)}" style="margin-bottom:10px">${E(s.t)}を開く</a>`).join('')
+ +(L.length?`<div class="g">${L.map(o=>tile({...o.x,t:o.i[0],i:[o.i,...o.x.i.filter(i=>i!==o.i)],r:reg({...o.x,s0:o.x.i.indexOf(o.i)})},ty0(o.i))).join('')}</div>`:G.length?`<div class="g">${G.map(card).join('')}</div>`:M.length||B.length?'':'<p>この写真はまだありません。下の店では商品が見つかるかもしれません。</p>')
+ +(W.length?`<h3 class="sec">関連する流行</h3><div class="r">${W.map(o=>`<button class="k" data-r="${o.r}">${E(o.x.t)}</button>`).join('')}</div>`:'')
+ +(M.length||B.length||G.length?'':`<h3 class="sec">店の商品一覧で見る</h3>${shopl(q,q,TQ.map(t=>(CO.find(c=>c.r.source===t.m.source)||{}).e).filter(Boolean).concat((TY.find(t=>t.hit([q,q]))||{}).qe||[]).join(' ')||q)}`)};
+$('hq').onsubmit=e=>{e.preventDefault();$('hi').blur();const v=$('hi').value.trim();if(v){HQ=[v,...HQ.filter(x=>x!==v)].slice(0,6);SV('mode-hq',HQ)}find(v);$('hs').hidden=true;scrollTo(0,0)};$('hi').onfocus=()=>{$('hs').innerHTML=[...new Set([...HQ,'レース','黒 コート','ワイドパンツ','ニット','サテン スカート','ブーツ','バッグ','白 シャツ'])].slice(0,10).map(w=>`<button type="button" class="k" data-sq="${E(w)}">${E(w)}</button>`).join('');$('hs').hidden=false};$('hi').oninput=()=>find($('hi').value.trim());
+let cur,ix=0;
+const reshl=()=>document.querySelectorAll('.shl').forEach(d=>{d.outerHTML=shopl(...JSON.parse(d.dataset.a))});
+const shops=()=>{const [n,q,e]=cur.i[ix];$('buy').innerHTML=(cur.i.length>1?`<div class="ch" style="margin-top:10px">${cur.i.map((i,j)=>`<button class="k" data-i="${j}" aria-pressed="${j===ix}">${E(i[0])}</button>`).join('')}</div>`:'')
++`<h3 style="margin-top:14px">${E(q)}を買える店</h3>`+shopl(q,q,e)+bgc()
++`<div style="margin-top:16px">${favB(n,q,e,cur.id)}</div>`
++(()=>{const j=TY.findIndex(t=>t.hit([n,q]));return j<0?'':`<button class="k" data-ty="${j}" style="margin-top:8px">${E(TY[j].t)}をほかの色や丈でさがす</button>`})()
++(()=>{const t=TY.find(t=>t.hit([n,q]));if(!t)return '';const L=t.p.filter(o=>o.x.id!==cur.id).slice(0,8);return L.length?`<h4>似たアイテム</h4><div class="sim">${L.map(o=>`<button class="z ${/^p(69|7[0-9]|8[0-9]|9[0-9])$/.test(o.x.id)?'':zc(t.t)}" data-r="${o.r??=reg({...o.x,s0:o.x.i.indexOf(o.i)})}" aria-label="${E(o.i[0])}"><img src="img/${E(o.x.id)}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''})()};
+const rvd=()=>{const L=RV.map(([p,j])=>{const x=pa.find(x=>x.id===p);return x&&x.i[j]&&{x,j}}).filter(Boolean);$('rv').hidden=!L.length;$('rvl').innerHTML=L.map(o=>`<button data-r="${o.x.r}" data-j="${o.j}"><img src="img/${E(o.x.id)}.jpg" alt="">${E(o.x.i[o.j][1])}</button>`).join('')};rvd();
+const open=x=>{cur=x;if(x.id&&pa.some(p=>p.id===x.id)){const j=x.s0||0;RV=[[x.id,j],...RV.filter(v=>v[0]!==x.id)].slice(0,12);SV('mode-rv',RV);rvd()}ix=x.s0||0;$('sheet').innerHTML=`<div class="${x.id?'sh':''}">${x.id?`<div class="p"><img src="img/${E(x.id)}.jpg" alt="${E(x.t)}"></div>`:''}<div class="in"><h2 id="dt">${E(x.t)}</h2><div id="buy"></div><p style="margin-top:18px">${E(x.n)}</p>${x.id?`<a class="src" href="${U(x.u)}" ${T}>写真：${E(x.by)} / Unsplash</a>`:src(x)}<p class="sub" style="margin-top:16px">写真の品そのものではなく、似た商品の一覧が各店のページで直接開きます。</p></div></div>`;shops();$('dlg').showModal();$('dlg').scrollTop=0};
+const go=(f,v)=>{for(const i of['fk','fa','fc','q'])$(i).value='';hc=-1;$(f).value=v;lim=step();draw();location.hash='photos'+(code?'-my-'+code:'')};
+document.addEventListener('click',e=>{const t=e.target,w=t.closest('[data-w]');if(w){save(w.dataset.w);return}
+ const fz=t.closest('[data-ft]');if(fz){fitv(+fz.dataset.ft);return}const gg=t.closest('[data-go]');if(gg){e.preventDefault();location.hash=gg.dataset.go+(code?'-my-'+code:'');return}const st=t.closest('[data-st]');if(st){const n=st.dataset.st;MY=MY.includes(n)?MY.filter(x=>x!==n):[...MY,n];SV('mode-my',MY);relink();reshl();return}
+ const sq=t.closest('[data-sq]');if(sq){$('hi').value=sq.dataset.sq;$('hq').requestSubmit();return}
+ const fb=t.closest('[data-fl]'),ed=t.closest('[data-ed]');if(fb){fl=fb.dataset.fl;wants();return}if(ed){svShow(ed.dataset.ed);return}
+ const y=t.closest('[data-ty]'),c1=t.closest('[data-sc]'),l1=t.closest('[data-sl]'),f1=t.closest('[data-sf]'),p1=t.closest('[data-sp]'),qc=t.closest('[data-qc]'),bk=t.closest('[data-bk]');
+ if(t.closest('button[data-vw]')){lim=step();sl=step();setTimeout(()=>{draw();street()});return}
+ if(qc){hc=hc===+qc.dataset.qc?-1:+qc.dataset.qc;lim=step();const w=$('qc'),x=w.scrollLeft;draw();w.scrollLeft=x;return}
+ if(t.id==='oclr'){sel={};item();return}
+ if(y){ty=+y.dataset.ty;sel=hc>=0&&y.closest('#quick')?{c:hc}:{};item();if($('dlg').open)$('dlg').close();if(VW()!=='items')location.hash='items'+(code?'-my-'+code:'');scrollTo(0,0);return}
+ if(t.id==='back'){ty=null;item();scrollTo(0,0);return}
+ if(p1){const v=p1.dataset.sp;BG=BG===v?'':v;try{localStorage.setItem('mode-bg',BG)}catch{}const sx=p1.parentElement.scrollLeft;reshl();item();document.querySelectorAll('.bgc').forEach(d=>{d.outerHTML=bgc()});document.querySelectorAll('.bgc .ch').forEach(d=>d.scrollLeft=sx);return}
+ if(c1||l1||f1){const [k,v]=c1?['c',+c1.dataset.sc]:l1?['l',l1.dataset.sl]:['f',f1.dataset.sf],w=(c1||l1||f1).parentElement,sx=w.scrollLeft;sel[k]=sel[k]===v?undefined:v;item();w.scrollLeft=sx;return}
+ const b=t.closest('[data-r]'),i=t.closest('[data-i]'),k=t.closest('[data-k]'),a=t.closest('[data-a]');
+ if(b)open(b.dataset.j===undefined?R[b.dataset.r]:{...R[b.dataset.r],s0:+b.dataset.j});else if(i){ix=+i.dataset.i;shops()}else if(k)go('fk',k.dataset.k);else if(a)go('fa',a.dataset.a);else if(t===$('dlg')||t.id==='x')$('dlg').close()});
+}
+// 並べ方：1枚ずつ、ふつう、細かく（端末ごとに覚える）
+const vw=v=>{document.body.dataset.vw=v;document.querySelectorAll('button[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===v));try{localStorage.setItem('mode-vw',v)}catch{}};let v0='2';try{v0=localStorage.getItem('mode-vw')||'2'}catch{}vw(/^[123]$/.test(v0)?v0:'2');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-vw]');if(b)vw(b.dataset.vw)});
+const V=[...document.querySelectorAll('main>section')].map(s=>s.id.slice(2));
+const show=()=>{const h=location.hash.slice(1).split('-my-')[0],v=h.startsWith('my-')?'want':V.includes(h)?h:'items';for(const i of V)$('v-'+i).hidden=i!==v;if($('mn').open)$('mn').close();document.querySelectorAll('nav a,#bar a').forEach(a=>{const on=(a.dataset.v||a.hash.slice(1))===v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(show.v!==v){show.v=v;scrollTo(0,0)}};
+addEventListener('hashchange',show);show();$('mb').onclick=()=>$('mn').showModal();$('mn').onclick=e=>{if(!e.target.closest('a')||e.target.closest('a').hash===location.hash)$('mn').close()};
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(e=>{console.error(e);$('date').textContent='読み込めませんでした。開き直してください。'});
+}
+</script></body></html>
