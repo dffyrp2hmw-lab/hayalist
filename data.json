@@ -128,11 +128,11 @@
 ],
 "lead":"2027年は、スカートと軽さと色が戻ってくる。",
 "picks":[
-{"t":"冬こそ、淡い色のコート","n":"今年の冬は、遠くからでも目に入るパステルのウールコートが推されている。いつもの服に羽織るだけでいい。","col":["#e9cfc8","#f3ede4","#5d5a58"],"s":"Oggi","u":"https://oggi.jp/33300","art":"coat","q":"ピンク ウール コート","qe":"pastel wool coat","p":"p123"},
-{"t":"黒のかわりにコーヒーブラウン","n":"この秋冬の鍵になる色。チェックのシャツを下に着ると、ぐっと今の空気になる。","col":["#4a2f22","#8a6a52","#e6dccd"],"s":"Oggi","u":"https://oggi.jp/33300","art":"coat","q":"ブラウン レザー ジャケット","qe":"coffee brown jacket","p":"p112"},
-{"t":"デニムは、まっすぐでゆったり","n":"バレル型の次は、力の抜けたフルレングスのストレート。きちんとしたジャケットと合わせる形が、来年春夏のショーで見られた。","col":["#4d5d73","#1f2329","#e9e4da"],"s":"FashionUnited","u":"https://fashionunited.jp/specials/spring-summer-2027-fashion-trends","art":"denim","q":"ストレート デニム フルレングス","qe":"relaxed straight jeans","p":"p120"},
+{"t":"シャネル、ローマで職人技の服","n":"12月2日に見せた2027年のメティエダール。蝶の形のパスタや大理石を写したツイードなど、布そのものが主役。","col":["#1b1a1a","#d9c39a","#f3d5d9"],"s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/chanel-metiersdart-27/","art":"jacket","q":"ツイード ジャケット","qe":"tweed jacket","p":"p77"},
+{"t":"パリの街は、レトロな小物が主役","n":"服は静かな色でまとめ、ベレー帽や丸い小さな帽子、大きなサングラスで遊ぶ人が目立った。","col":["#1b1a1a","#cbb48c","#8c8d8c"],"s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-paris/","art":"coat","q":"黒 ベレー帽 レザー","qe":"black leather beret","p":"p96"},
 {"t":"ミラノの答えは「軽さ」","n":"暑い夏に向けて、作業着のポケットやひもを、涼しくて上等な布で作る服が目立った。バッグは薄い形が多い。","col":["#c8c2ae","#8c8f7a","#efe9df"],"s":"WWDJAPAN","u":"https://www.wwdjapan.com/articles/2524011","art":"drop","q":"カーゴ パンツ 薄手","qe":"lightweight utility pants","p":"p117"},
-{"t":"コートの丈は「ミドル」が新しい","n":"長いコートほど重く見えず、短いものより上品。太めのパンツやブーツとも合わせやすい。","col":["#cbb48c","#2b2523","#efe7da"],"s":"LOCONDO","u":"https://www.locondo.jp/shop/contents/note/outer_trend_winter/","art":"trench","q":"ミドル丈 コート","qe":"mid length coat","p":"p105"}
+{"t":"冬こそ、淡い色のコート","n":"今年の冬は、遠くからでも目に入るパステルのウールコートが推されている。いつもの服に羽織るだけでいい。","col":["#e9cfc8","#f3ede4","#5d5a58"],"s":"Oggi","u":"https://oggi.jp/33300","art":"coat","q":"ピンク ウール コート","qe":"pastel wool coat","p":"p123"},
+{"t":"黒のかわりにコーヒーブラウン","n":"この秋冬の鍵になる色。チェックのシャツを下に着ると、ぐっと今の空気になる。","col":["#4a2f22","#8a6a52","#e6dccd"],"s":"Oggi","u":"https://oggi.jp/33300","art":"coat","q":"ブラウン レザー ジャケット","qe":"coffee brown jacket","p":"p112"}
 ],
 "shapes":[
 {"t":"膝丈ストレートスカート","art":"pencil","c1":"#f6f1e6","c2":"#c8281e","n":"秋のコレクションで一番伸びた形。プラダは全ルックにスカートを入れた。","from":5.2,"to":10.3,"s":"T-Fashion","u":"https://tfashion.ai/zh/runway/ss27","q":"タイトスカート 膝丈","qe":"knee length pencil skirt"},
@@ -201,6 +201,10 @@
 {"t":"テクニカルシルク","tex":"satin","c":"#5b4a86","n":"2027-28秋冬の新素材。ナイロンの軽さに絹のような触り心地としわ感を合わせる。","s":"Heuritech","u":"https://heuritech.com/articles/premiere-vision-fall-winter-27-28/","q":"ナイロン ブラウス","qe":"silk nylon blouse"}
 ],
 "trends":[
+{"t":"朱色の差し色","c":"色","n":"オレンジがかった赤を、静かな服に一点だけ。秋に向けた2027年の新作で、多くのブランドが使った。","k":[],"a":[],"art":"halfzip","c1":"#d8412a","c2":"#5d5a58","s":"Fashionista","u":"https://fashionista.com/2026/12/pre-fall-2027-top-fashion-trends","q":"オレンジレッド ニット","qe":"vermilion red sweater","d":"2026-12-30"},
+{"t":"一枚で決まるコートドレス","c":"アイテム","n":"羽織るだけで装いが完成する、ドレスのようなコート。ディオールは昼にも着やすい形で見せた。","k":[],"a":[],"art":"coat","c1":"#1f2329","c2":"#e6dccd","s":"Fashionista","u":"https://fashionista.com/2026/12/pre-fall-2027-top-fashion-trends","q":"コートワンピース","qe":"coat dress","d":"2026-12-30"},
+{"t":"ピルボックスハット","c":"小物","n":"60年代を思わせる、つばのない小さな帽子。パリではレザージャケットなど辛口の服に合わせていた。","k":["FR"],"a":[],"art":"jacket","c1":"#cbb48c","c2":"#1b1a1a","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-paris/","q":"ピルボックスハット","qe":"pillbox hat","d":"2026-12-30"},
+{"t":"つやを塗った濃いデニム","c":"生地","n":"パリのショーは暗い色と光る加工が目立った。アクネ ストゥディオズはプラスチックのような質感に。","k":["FR"],"a":[],"art":"denim","c1":"#1f2a3a","c2":"#4d5d73","s":"WWDJAPAN","u":"https://www.wwdjapan.com/articles/2525325","q":"コーティング デニム","qe":"coated denim jeans","d":"2026-12-30"},
 {"t":"パステルカラーのコート","c":"色","n":"淡いピンクや水色のウールコート。下が暗い服でも、顔まわりが明るくなる。","k":["JP"],"a":["20","30"],"art":"coat","c1":"#e9cfc8","c2":"#cfdbe4","s":"Oggi","u":"https://oggi.jp/33300","q":"パステル コート ウール","qe":"pastel wool coat","d":"2026-12-30"},
 {"t":"コーヒーブラウン","c":"色","n":"黒より柔らかく、ベージュより引きしまる。チェックのシャツと好相性。","k":["JP"],"a":["20","30"],"art":"halfzip","c1":"#4a2f22","c2":"#8a6a52","s":"Oggi","u":"https://oggi.jp/33300","q":"ダークブラウン ニット","qe":"coffee brown knit","d":"2026-12-30"},
 {"t":"金と銀の光る服","c":"生地","n":"パリでは、光る革や金糸のレースが何着も出た。まずは靴やバッグから。","k":["FR"],"a":[],"art":"drop","c1":"#c9ccd0","c2":"#c7a65a","s":"FashionUnited","u":"https://fashionunited.jp/specials/spring-summer-2027-fashion-trends","q":"シルバー メタリック バッグ","qe":"metallic leather bag","d":"2026-12-30"},
@@ -312,6 +316,9 @@
 {"g":"そのほかの通販","l":[{"t":"ZOZOTOWN","h":"https://zozo.jp/","tpl":"https://zozo.jp/search/?sex=women&p_keyv={sjis}"},{"t":"楽天市場","h":"https://www.rakuten.co.jp/","tpl":"https://search.rakuten.co.jp/search/mall/{q}/100371/"},{"t":"BUYMA","h":"https://www.buyma.com/","tpl":"https://www.buyma.com/r/{q}/"},{"t":"SHOPLIST","h":"https://shop-list.com/","tpl":"https://shop-list.com/search?site=women&keyword={q}"},{"t":"Yahoo!ショッピング","h":"https://shopping.yahoo.co.jp/","tpl":"https://shopping.yahoo.co.jp/search?p={ql}"},{"t":"Amazon","h":"https://www.amazon.co.jp/","tpl":"https://www.amazon.co.jp/s?k={ql}"},{"t":"メルカリ（古着）","h":"https://jp.mercari.com/","tpl":"https://jp.mercari.com/search?keyword={ql}"},{"t":"GRL","h":"https://www.grail.bz/","tpl":"https://www.grail.bz/disp/itemlist/?q={q}","s":1},{"t":"SHEIN","h":"https://jp.shein.com/","tpl":"https://jp.shein.com/pdsearch/{q}/"},{"t":"神戸レタス","h":"https://www.lettuce.co.jp/","tpl":"https://www.lettuce.co.jp/products/list?word={q}","s":1},{"t":"Pierrot","h":"https://pierrotshop.jp/","tpl":"https://pierrotshop.jp/p/search?sort=latest&keyword={q}","s":1},{"t":"Re:EDIT","h":"https://reedit.jp/"}],"m":1}
 ],
 "snaps":[
+{"city":"Paris","k":"FR","t":"ベージュの服に琥珀色のレンズ","n":"顔をおおう70年代風のサングラス。服と近い色を選ぶと、大きくても浮かない。","art":"tailored","c1":"#d9c3ae","c2":"#8a5a2b","bg":"#f6ec9a","i":[["大きなサングラス","ブラウン サングラス シールド","amber shield sunglasses"],["ベージュのセットアップ","ベージュ パンツ セットアップ","beige pants set"]],"s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-paris/","p":"p107"},
+{"city":"Paris","k":"FR","t":"ボルドーの革に白いレース","n":"レザージャケットに花のレースのスカーフ。甘さと辛さが半分ずつ。","art":"jacket","c1":"#5a1a26","c2":"#fbfaf6","bg":"#f1c4cf","i":[["ボルドーのレザー","ボルドー レザー ジャケット","burgundy leather jacket"],["レースのスカーフ","白 レース スカーフ","white lace scarf"]],"s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-paris/","p":"p73"},
+{"city":"Milano","k":"IT","t":"赤いスーツに淡い水色のシャツ","n":"強い色のスーツは、中を白ではなく水色にすると涼しげで凛とする。","art":"tailored","c1":"#c8281e","c2":"#cfdbe4","bg":"#cfdbe4","i":[["赤いスーツ","赤 パンツスーツ","red pantsuit"],["水色のシャツ","水色 シャツ","light blue shirt"]],"s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-milano/","p":"p95"},
 {"city":"Paris","k":"FR","t":"白シャツの上にコルセット","n":"ラズベリー色のパンツで締めくくる、かたさと甘さの同居。","art":"peplum","c1":"#fbfaf6","c2":"#b3265a","bg":"#8fd3d6","i":[["コルセット","コルセット トップス","corset top"],["白シャツ","白シャツ","white button up shirt"],["ラズベリーのパンツ","ピンク パンツ カラー","raspberry pants"]],"s":"The Zoe Report","u":"https://www.thezoereport.com/fashion/paris-fashion-week-spring-summer-2027-street-style","p":"p69"},
 {"city":"Paris","k":"FR","t":"レザーブルゾン × きれいめパンツ","n":"バイカー風にせず、仕立てのよいパンツで大人に寄せる。","art":"halfzip","c1":"#4a2a1f","c2":"#8c8d8c","bg":"#f1c4cf","i":[["レザーブルゾン","レザー ボンバージャケット","leather bomber jacket"],["テーラードパンツ","センタープレスパンツ","tailored trousers"]],"s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/street-style/paris-fashion-week-street-style-outfits-spring-summer-2027","p":"p112"},
 {"city":"Paris","k":"FR","t":"カーコートをワンピースのように","n":"前を閉じて一枚で着て、足元は定番のパンプス。","art":"coat","c1":"#cbb48c","c2":"#5a2d22","bg":"#cdbfe6","i":[["カーコート","ステンカラーコート ショート","car coat"],["パンプス","パンプス","classic pumps"]],"s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/street-style/paris-fashion-week-street-style-outfits-spring-summer-2027","p":"p105"},
@@ -346,13 +353,14 @@
 {"r":7,"t":"フォーエバーヤング ブルマーパンツ","b":"フリーピープル","n":"コペンハーゲンと上海で広がるブルマの本命。","q":"ブルマ パンツ","qe":"Free People Forever Young bloomer","s":"Lyst Index","u":"https://www.diarydirectory.com/newsarticle/prada-chanel-and-miu-miu-top-the-lyst-index-2026-q3/75994"}
 ],
 "young":[
+{"t":"Samuel Gui Yang","c":"上海","n":"リステアの買い付け担当者が、2027年春夏の新しい注目に挙げた。","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/27ss-womens-trend-08/"},
 {"t":"Lii","c":"ニューヨーク","n":"平らな布を幾何学に折り開くドレス。買い付け担当者が発見として挙げた。","s":"WWD","u":"https://wwd.com/fashion-news/fashion-features/retail-reactioncolors-elevated-outerwear-lingerie-styles-fringe-key-trend-spring-2027-1239238494/"},
 {"t":"Grace Ling","c":"ニューヨーク","n":"仕立ての良さに、とがった切れ味。","s":"WWD","u":"https://wwd.com/fashion-news/fashion-features/retail-reactioncolors-elevated-outerwear-lingerie-styles-fringe-key-trend-spring-2027-1239238494/"},
 {"t":"Colleen Allen","c":"ニューヨーク","n":"静かで儀式のような純度の高い服。複数の店が支持。","s":"WWD","u":"https://wwd.com/fashion-news/fashion-features/retail-reactioncolors-elevated-outerwear-lingerie-styles-fringe-key-trend-spring-2027-1239238494/"},
 {"t":"Abra","c":"パリ","n":"だまし絵のスリップドレスに花の帽子、靴の髪飾り。小人の世界が着想源。","s":"AOL","u":"https://www.aol.com/articles/6-rising-designers-stole-spotlight-121529000.html"},
-{"t":"Fidan Novruzova","c":"パリ","n":"パリの新顔として名前が挙がった一人。","s":"AOL","u":"https://www.aol.com/articles/6-rising-designers-stole-spotlight-121529000.html"},
+{"t":"Jaden Cho","c":"ソウル","n":"こちらもリステアが期待する新顔。韓国からの選出。","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/27ss-womens-trend-08/"},
 {"t":"Hodakova","c":"パリ","n":"編集者が選ぶ、パリで光った若手のひとつ。","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/fashion-month-emerging-designers-spring-summer-2027"},
-{"t":"Julie Kegels","c":"パリ","n":"シャツとデニムを主役にした新鋭。","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/runway/paris-fashion-week-spring-summer-2027-trends"},
+{"t":"Julie Kegels","c":"パリ","n":"伊勢丹、ユナイテッドアローズ、阪急の担当者がそろって期待の新顔に。シャツとデニムが得意。","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/27ss-womens-trend-08/"},
 {"t":"Pauline Dujancourt","c":"ロンドン","n":"実験的な手編みニット。映画を下敷きにした春夏。","s":"Forbes","u":"https://www.forbes.com/sites/joanneshurvell/2026/09/24/london-fashion-week--14-emerging-designers-to-watch-in-2027/"},
 {"t":"Goyagoma","c":"ロンドン","n":"贅沢なのに気取らない外套で注目。","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/trends/london-fashion-week-spring-summer-2027-best-emerging-designers"},
 {"t":"Talia Byre","c":"ロンドン","n":"縞の巻きドレスが評判に。","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/runway/london-fashion-week-trends-spring-summer-2027"},
@@ -360,6 +368,7 @@
 {"t":"Juju Vera","c":"ジュエリー","n":"過去の時代の装飾を今につなぐ。買い付け担当者の推薦。","s":"WWD","u":"https://wwd.com/accessories-news/accessory-trends/top-accessories-spring-2027-shows-shoes-bags-jewelry-buyers-1239343212/"}
 ],
 "tips":[
+{"t":"ジャケットの中だけ、はずす","n":"きちんとした上着に、下着のような薄いトップスを。ミラノの街で多かった崩し方。","q":"サテン キャミソール 黒","qe":"satin camisole","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2027ss-snap-milano/","p":"p104"},
 {"t":"ベルトは2本重ねる","n":"同じ茶でも太さと金具を変えると、のっぺりしない。","q":"ダブルベルト","qe":"double belt","s":"The Zoe Report","u":"https://www.thezoereport.com/fashion/paris-fashion-week-spring-summer-2027-street-style","p":"p109"},
 {"t":"コートを服として着る","n":"カーコートの前を閉じ、中は見せずにパンプスだけ。","q":"ステンカラーコート ショート","qe":"car coat","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/street-style/paris-fashion-week-street-style-outfits-spring-summer-2027","p":"p111"},
 {"t":"柄は3か所でぶつける","n":"シャツ、パンツ、靴にそれぞれ違う柄を置く。","q":"柄 シャツ","qe":"printed shirt","s":"Who What Wear","u":"https://www.whowhatwear.com/fashion/street-style/paris-fashion-week-street-style-outfits-spring-summer-2027","p":"p66"},
@@ -399,7 +408,7 @@
 {"t":"ゴールド","h":"#c9a24a","m":"ゴールド","e":"gold"}
 ],
 "maisons":[
-{"t":"シャネル","e":"CHANEL","n":"2027年春夏のショーの写真と解説。","u":"https://www.fashionsnap.com/article/chanel-27ss-show/"},
+{"t":"シャネル","e":"CHANEL","n":"ローマで発表した2027年メティエダール。全75ルック。","u":"https://www.fashionsnap.com/collection/chanel/2027-pre-fall-collection/"},
 {"t":"ディオール","e":"DIOR","n":"空気のように軽い生地と、左右非対称の形。全68ルック。","u":"https://www.fashionsnap.com/collection/dior/woman/2027ss/"},
 {"t":"ルイ・ヴィトン","e":"LOUIS VUITTON","n":"2027年春夏のショーの写真と解説。","u":"https://www.fashionsnap.com/article/louis-vuitton-27ss-womens/"},
 {"t":"プラダ","e":"PRADA","n":"63ルックすべてが、膝丈中心のスカート。","u":"https://www.fashionsnap.com/collection/prada/womens/2027ss/"},
@@ -447,6 +456,7 @@
 {"d":"2027-01-02","w":"1月2日","t":"V.A. × レノマ パリスのジャケット","n":"レノマの名作ジャケットをもとにした一着。原宿と大阪の店、オンラインで。","s":"FASHIONSNAP","u":"https://www.fashionsnap.com/article/2026-12-28/va-renoma-paris-2027/"},
 {"d":"2027-01-02","w":"1月2日","t":"YOKEの春夏、第2弾","n":"なめらかな子牛革のシリーズ。オンラインは1月3日から。","s":"UP TO DATE","u":"https://uptodate.tokyo/yoke-2nd-delivery-27ss/"},
 {"d":"2027-01-04","w":"1月4日","t":"GU × Honda","n":"80〜90年代のバイクレースのユニフォーム風。Tシャツは1,290円。","s":"インサイド","u":"https://www.inside-games.jp/article/2026/11/13/190910.html"},
+{"d":"2027-01-08","w":"1月8日","t":"ビームス ボーイ × アークテリクス","n":"高山の花をヒントにした、ビームス ボーイ限定の6型。服は女性用のSとM。フーディは3万3,000円、ニット帽は7,700円。","s":"WWDJAPAN","u":"https://www.wwdjapan.com/articles/2580852"},
 {"d":"2027-01-15","w":"1月15日","t":"ウジョー × ディッキーズ","n":"初めての組み合わせ。短いブルゾンや、スカートのように広がるキュロットなど。予約は1月5日から。","s":"ファッションプレス","u":"https://www.fashion-press.net/news/155170","q":["ショート丈ブルゾン","ショート丈 ブルゾン"]},
 {"d":"2027-02-15","w":"2月中旬","t":"GU × rokh","n":"裾の広がるデニムジャケット4,990円、バッグとバレエシューズは2,990円。いちばん混みそう。","s":"UP TO DATE","u":"https://uptodate.tokyo/gu-x-rokh-2027ss/","q":["ペプラム デニム","デニム ジャケット ペプラム"]}
 ],
